@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cobalt — a selectable light blue theme</title>
+<style>
+  :root{
+    --fg:#1a1a1a; --muted:#5a5a5a; --subtle:#8a8a82;
+    --bg:#fdfdfb; --card:#ffffff; --elevated:#f7f6f1;
+    --accent:#2b4eaa; --accent-soft:#e6ecfa;
+    --rule:#e2e2dc; --rule-strong:#bdbcb4;
+    --code-bg:#f3f1ec; --warn:#b25b0e; --ok:#2f7a3a; --crit:#a02020;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans)}
+  body{line-height:1.6;font-size:16px}
+  .wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1180px;margin:0 auto;padding:32px 28px 96px}
+  nav.toc{position:sticky;top:24px;align-self:start;font-size:13px}
+  nav.toc h2{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  nav.toc ol{list-style:none;padding:0;margin:0;counter-reset:toc}
+  nav.toc li{counter-increment:toc;margin:4px 0}
+  nav.toc li::before{content:counter(toc) ". ";color:var(--muted)}
+  nav.toc a{color:var(--fg);text-decoration:none} nav.toc a:hover{color:var(--accent)}
+  header.title{border-bottom:1px solid var(--rule);padding-bottom:22px;margin-bottom:28px}
+  header.title .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  header.title h1{font-size:34px;margin:6px 0 4px;letter-spacing:-.01em}
+  header.title .sub{color:var(--muted);max-width:740px}
+  h2{font-size:22px;margin:44px 0 10px} h2 .num{color:var(--muted);font-weight:500;margin-right:8px}
+  h3{font-size:16px;margin:22px 0 8px}
+  code{font-family:var(--mono);font-size:.88em;background:var(--code-bg);padding:1px 5px;border-radius:3px}
+  pre{font-family:var(--mono);font-size:13px;background:var(--code-bg);padding:14px 16px;border-radius:6px;overflow-x:auto;border:1px solid var(--rule)}
+  pre code{background:transparent;padding:0}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font-weight:600;background:var(--code-bg)}
+  .callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;font-size:14.5px}
+  .callout.warn{border-color:var(--warn);background:#fbf1e6} .callout.note{border-color:var(--muted);background:#f3f1ec}
+  .fig{margin:18px 0 22px}
+  .fig svg{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:6px}
+  .fig figcaption{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
+  a.src{font-family:var(--mono);font-size:12px;color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+  details{border:1px solid var(--rule);border-radius:6px;margin:12px 0}
+  details>summary{cursor:pointer;padding:8px 12px;color:var(--muted);font-size:13px;list-style:none}
+  details>summary::-webkit-details-marker{display:none}
+  details>summary::before{content:"▸ "} details[open]>summary::before{content:"▾ "}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  @media(max-width:760px){.wrap{grid-template-columns:1fr}.ba{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc"><h2>Contents</h2><ol>
+  <li><a href="#change">Cobalt joins the registry</a></li>
+  <li><a href="#api">ColorThemeKey stays additive</a></li>
+  <li><a href="#files">Where to look</a></li>
+  <li><a href="#palette">One blue palette, four renderers</a></li>
+  <li><a href="#select">The picker does not grow a new path</a></li>
+  <li><a href="#risk">What stays put</a></li>
+</ol></nav>
+<main>
+<header class="title">
+  <div class="eyebrow">Theme · additive</div>
+  <h1>Cobalt is a light blue theme, selected the same way as Paper</h1>
+  <p class="sub">Settings → Application → Color Theme gains one entry, <code>cobalt</code> / “Cobalt”. Choosing it calls the existing <code>setColorTheme</code>, which paints UI tokens, Prism, Monaco, and xterm. OpenHands-Neutral stays the default.</p>
+</header>
+
+<section id="change">
+  <h2><span class="num">1</span>Cobalt joins the registry</h2>
+  <p>Canvas already builds the settings menu from <code>COLOR_THEMES</code>. Adding a palette is a new definition plus an exhaustive entry in each renderer map, so a new key cannot silently keep a dark code or terminal palette.</p>
+  <div class="callout">★ Cobalt is light and blue on purpose: sky page <code>#E7F3FC</code>, navy ink <code>#071E36</code>, cobalt actions <code>#084888</code>. It does not shift an existing palette. Default remains <a class="src" href="https://github.com/asnowbear/OpenHands/blob/b730bc846e60bf7ad02e7a5f880ffa0389623bcc/src/themes/color-theme/definitions/index.ts#L26">DEFAULT_COLOR_THEME</a> <code>openhands-neutral</code>. 13 files · +386 / −79.</div>
+
+  <div class="fig">
+    <svg viewBox="0 0 960 420" role="img" aria-labelledby="f1-t f1-d">
+      <title id="f1-t">Theme selection before and after Cobalt</title>
+      <desc id="f1-d">Before, ThemeInput lists six palettes. After, COLOR_THEMES includes cobalt and the same setColorTheme call paints UI, Prism, Monaco, and xterm.</desc>
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 Z" fill="var(--subtle)"/></marker>
+        <marker id="arr-chg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 Z" fill="var(--warn)"/></marker>
+        <linearGradient id="subj" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--accent)" stop-opacity=".10"/>
+          <stop offset="1" stop-color="var(--accent)" stop-opacity=".02"/>
+        </linearGradient>
+        <style>
+          .existing{fill:var(--code-bg);stroke:var(--subtle);stroke-width:1.4;stroke-dasharray:5 3}
+          .ex-title{font:700 13px var(--sans);fill:var(--muted)} .ex-detail{font:11.5px var(--mono);fill:var(--subtle)}
+          .new{fill:url(#subj);stroke:var(--accent);stroke-width:2}
+          .new-title{font:800 13px var(--sans);fill:var(--accent)} .detail{font:11.5px var(--mono);fill:var(--fg)}
+          .edge{stroke:var(--subtle);stroke-width:1.5;stroke-dasharray:5 3;fill:none}
+          .edge-chg{stroke:var(--warn);stroke-width:1.8;fill:none}
+          .lbl{font:600 10.5px var(--mono);fill:var(--accent)}
+          .gap{font:700 11.5px var(--mono);fill:var(--warn)}
+        </style>
+      </defs>
+      <text class="ex-title" x="40" y="28">Before</text>
+      <g>
+        <rect class="existing" x="40" y="48" width="200" height="64" rx="6"/>
+        <text class="ex-title" x="140" y="74" text-anchor="middle">ThemeInput</text>
+        <text class="ex-detail" x="140" y="94" text-anchor="middle">six keys · theme-input.tsx:26</text>
+      </g>
+      <path class="edge" d="M240,80 L300,80" marker-end="url(#arr)"/>
+      <g>
+        <rect class="existing" x="300" y="48" width="220" height="64" rx="6"/>
+        <text class="ex-title" x="410" y="74" text-anchor="middle">COLOR_THEMES</text>
+        <text class="ex-detail" x="410" y="94" text-anchor="middle">ends at paper · index.ts:21</text>
+      </g>
+      <path class="edge" d="M410,112 L410,168" marker-end="url(#arr)"/>
+      <g>
+        <rect class="existing" x="300" y="168" width="220" height="56" rx="6"/>
+        <text class="ex-title" x="410" y="192" text-anchor="middle">setColorTheme</text>
+        <text class="ex-detail" x="410" y="210" text-anchor="middle">runtime.ts:41</text>
+      </g>
+
+      <text class="new-title" x="560" y="28">After</text>
+      <g>
+        <rect class="existing" x="560" y="48" width="200" height="64" rx="6"/>
+        <text class="ex-title" x="660" y="74" text-anchor="middle">ThemeInput</text>
+        <text class="ex-detail" x="660" y="94" text-anchor="middle">unchanged reader</text>
+      </g>
+      <path class="edge-chg" d="M760,80 L820,80" marker-end="url(#arr-chg)"/>
+      <g>
+        <rect class="new" x="820" y="44" width="110" height="72" rx="6"/>
+        <text class="new-title" x="875" y="74" text-anchor="middle">cobalt</text>
+        <text class="detail" x="875" y="94" text-anchor="middle">index.ts:23</text>
+      </g>
+      <path class="edge-chg" d="M875,116 L875,168" marker-end="url(#arr-chg)"/>
+      <g>
+        <rect class="new" x="700" y="168" width="230" height="86" rx="6"/>
+        <text class="new-title" x="815" y="194" text-anchor="middle">four renderers</text>
+        <text class="detail" x="815" y="214" text-anchor="middle">--oh-* · Prism · Monaco · ANSI</text>
+        <text class="detail" x="815" y="234" text-anchor="middle">appearance: light</text>
+      </g>
+    </svg>
+    <figcaption>Fig 1 · The menu is generated. Cobalt is a new registry entry; <code>ThemeInput</code> and <code>setColorTheme</code> stay the only selection path.</figcaption>
+  </div>
+  <p class="callout note">ⓘ Dashed boxes are the path that already existed. Solid accent is the new key and the palettes it must fill. Orange is the delta.</p>
+</section>
+
+<section id="api">
+  <h2><span class="num">2</span>ColorThemeKey stays additive</h2>
+  <div class="ba">
+    <div>
+      <h3>Before</h3>
+      <pre><code>type ColorThemeKey =
+  | "openhands-deepsea"
+  | "openhands-neutral"
+  | "openhands-neo"
+  | "light-plus"
+  | "solarized-light"
+  | "paper";</code></pre>
+      <p><a class="src" href="https://github.com/asnowbear/OpenHands/blob/d5b60a704b2cecfd6d11065fe6c0acb13e452fc1/src/themes/color-theme/types.ts#L3">types.ts:3</a> at <code>d5b60a704</code></p>
+    </div>
+    <div>
+      <h3>After</h3>
+      <pre><code>type ColorThemeKey =
+  | "openhands-deepsea"
+  | "openhands-neutral"
+  | "openhands-neo"
+  | "light-plus"
+  | "solarized-light"
+  | "paper"
+  | "cobalt";</code></pre>
+      <p><a class="src" href="https://github.com/asnowbear/OpenHands/blob/b730bc846e60bf7ad02e7a5f880ffa0389623bcc/src/themes/color-theme/types.ts#L3">types.ts:3</a> at <code>b730bc846</code></p>
+    </div>
+  </div>
+  <p>Compatibility is additive. A stored key that is not in <code>COLOR_THEMES</code> still falls back to the default. Selecting Cobalt writes <code>openhands-color-theme</code> through <code>setColorTheme</code> and sets <code>appearance: "light"</code>, so the palette stays light regardless of the operating system.</p>
+</section>
+
+<section id="files">
+  <h2><span class="num">3</span>Where to look</h2>
+  <table>
+    <thead><tr><th>Area</th><th>File</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>Palette</td><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/b730bc846e60bf7ad02e7a5f880ffa0389623bcc/src/themes/color-theme/definitions/cobalt.ts#L167">definitions/cobalt.ts:167</a></td><td>🟢 added · definition, scale, HeroUI channels, <code>--oh-*</code> tokens</td></tr>
+      <tr><td>Registry</td><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/b730bc846e60bf7ad02e7a5f880ffa0389623bcc/src/themes/color-theme/definitions/index.ts#L23">definitions/index.ts:23</a></td><td>✏️ <code>paper</code> → <code>paper, cobalt</code></td></tr>
+      <tr><td>Union</td><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/b730bc846e60bf7ad02e7a5f880ffa0389623bcc/src/themes/color-theme/types.ts#L10">types.ts:10</a></td><td>✏️ <code>| "cobalt"</code></td></tr>
+      <tr><td>Prism</td><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/b730bc846e60bf7ad02e7a5f880ffa0389623bcc/src/themes/syntax-highlighter-themes.ts#L54">syntax-highlighter-themes.ts:54</a></td><td>🟢 cobalt listing, registered at line 104</td></tr>
+      <tr><td>xterm</td><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/b730bc846e60bf7ad02e7a5f880ffa0389623bcc/src/themes/terminal-themes.ts#L86">terminal-themes.ts:86</a></td><td>🟢 all 16 ANSI slots, registered at line 113</td></tr>
+      <tr><td>Monaco</td><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/b730bc846e60bf7ad02e7a5f880ffa0389623bcc/src/components/features/diff-viewer/file-diff-viewer.tsx#L174">file-diff-viewer.tsx:174</a></td><td>🟢 <code>openhands-diff-cobalt</code>, named at line 71</td></tr>
+      <tr><td>Picker</td><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/b730bc846e60bf7ad02e7a5f880ffa0389623bcc/src/components/features/settings/app-settings/theme-input.tsx#L22">theme-input.tsx:22</a></td><td>⚙️ unchanged · <code>color-theme-input</code> reads <code>AVAILABLE_COLOR_THEMES</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="palette">
+  <h2><span class="num">4</span>One blue palette, four renderers</h2>
+  <p><code>cobalt</code> sets <code>appearance: "light"</code> and overrides the semantic <code>--oh-*</code> tokens the light palettes already own: surfaces, body ink, feedback, Markdown alerts, focus, and opaque status fills. Omitted tokens still resolve from the base stylesheet. No component class was recolored.</p>
+  <div class="fig">
+    <svg viewBox="0 0 920 250" role="img" aria-labelledby="f2-t f2-d">
+      <title id="f2-t">Cobalt feeds four renderers from one key</title>
+      <desc id="f2-d">setColorTheme(cobalt) writes CSS variables. Prism, Monaco, and xterm each have an explicit cobalt palette because they cannot take CSS variables.</desc>
+      <defs>
+        <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 Z" fill="var(--accent)"/></marker>
+        <style>
+          .new{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+          .new-title{font:800 13px var(--sans);fill:var(--accent)}
+          .detail{font:11.5px var(--mono);fill:var(--fg)}
+          .edge-chg{stroke:var(--accent);stroke-width:1.6;fill:none}
+        </style>
+      </defs>
+      <g>
+        <rect class="new" x="340" y="16" width="240" height="64" rx="6"/>
+        <text class="new-title" x="460" y="42" text-anchor="middle">setColorTheme("cobalt")</text>
+        <text class="detail" x="460" y="62" text-anchor="middle">runtime.ts:41</text>
+      </g>
+      <path class="edge-chg" d="M400,80 L140,140" marker-end="url(#arr2)"/>
+      <path class="edge-chg" d="M440,80 L340,140" marker-end="url(#arr2)"/>
+      <path class="edge-chg" d="M500,80 L580,140" marker-end="url(#arr2)"/>
+      <path class="edge-chg" d="M540,80 L780,140" marker-end="url(#arr2)"/>
+      <g>
+        <rect class="new" x="30" y="148" width="200" height="72" rx="6"/>
+        <text class="new-title" x="130" y="176" text-anchor="middle">--oh-* CSS</text>
+        <text class="detail" x="130" y="196" text-anchor="middle">cobalt.ts:72</text>
+      </g>
+      <g>
+        <rect class="new" x="250" y="148" width="200" height="72" rx="6"/>
+        <text class="new-title" x="350" y="176" text-anchor="middle">Prism</text>
+        <text class="detail" x="350" y="196" text-anchor="middle">syntax:54</text>
+      </g>
+      <g>
+        <rect class="new" x="470" y="148" width="200" height="72" rx="6"/>
+        <text class="new-title" x="570" y="176" text-anchor="middle">Monaco</text>
+        <text class="detail" x="570" y="196" text-anchor="middle">file-diff-viewer:174</text>
+      </g>
+      <g>
+        <rect class="new" x="690" y="148" width="200" height="72" rx="6"/>
+        <text class="new-title" x="790" y="176" text-anchor="middle">xterm ANSI</text>
+        <text class="detail" x="790" y="196" text-anchor="middle">terminal-themes:86</text>
+      </g>
+    </svg>
+    <figcaption>Fig 2 · CSS variables cannot be handed to Monaco or xterm, so those maps are explicit and exhaustive.</figcaption>
+  </div>
+  <p>Body text roles are held to 4.5:1 on the light panel surfaces, and <code>--oh-focus</code> (<code>#05366C</code>) to 3:1 on base, modal, raised, and hover. The existing contrast suites now include <code>cobalt</code> rather than a second copy of the math. In the running app, <code>data-color-scheme</code> is <code>light</code> and the computed page background is <code>rgb(231, 243, 252)</code>.</p>
+</section>
+
+<section id="select">
+  <h2><span class="num">5</span>The picker does not grow a new path</h2>
+  <p><code>ThemeInput</code> maps <code>AVAILABLE_COLOR_THEMES</code> into the dropdown whose test id is <code>color-theme-input</code>. The label is the definition’s English proper noun, <code>Cobalt</code>, the same way Paper is labeled. No new i18n key.</p>
+  <p>Route: <code>/settings/app</code> (Settings → Application). Selection calls <a class="src" href="https://github.com/asnowbear/OpenHands/blob/b730bc846e60bf7ad02e7a5f880ffa0389623bcc/src/components/features/settings/app-settings/theme-input.tsx#L18">setColorTheme</a>. The focused registration test is <a class="src" href="https://github.com/asnowbear/OpenHands/blob/b730bc846e60bf7ad02e7a5f880ffa0389623bcc/__tests__/themes/color-theme-runtime.test.tsx#L28">color-theme-runtime.test.tsx:28</a>, which expects <code>{ key: "cobalt", label: "Cobalt" }</code> and persists the key.</p>
+</section>
+
+<section id="risk">
+  <h2><span class="num">6</span>What stays put</h2>
+  <ul>
+    <li>Local and Cloud, OpenHands and ACP, and every conversation kind share this client-side stylesheet. Nothing on the Agent Server changes, so <code>minimumAgentServer</code> stays.</li>
+    <li>Embedded roots still show the default appearance until a palette is applied. A stored Cobalt preference does not restyle an unapplied wrapper.</li>
+    <li>Switching back to a dark theme still replaces every ANSI slot, because Cobalt’s terminal map is complete.</li>
+  </ul>
+  <p class="callout warn">⚠ The label is a program string on the theme definition, matching Paper, Light+, and Solarized Light. Translating it would be a separate i18n change.</p>
+</section>
+</main>
+</div>
+</body>
+</html>

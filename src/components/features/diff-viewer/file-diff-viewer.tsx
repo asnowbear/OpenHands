@@ -68,6 +68,7 @@ const MONACO_THEME_NAMES: Record<ColorThemeKey, string> = {
   "light-plus": "openhands-diff-light-plus",
   "solarized-light": "openhands-diff-solarized-light",
   paper: "openhands-diff-paper",
+  cobalt: "openhands-diff-cobalt",
 };
 
 const beforeMount = (monaco: Monaco) => {
@@ -167,6 +168,40 @@ const beforeMount = (monaco: Monaco) => {
       "diffEditor.border": "#CABCA6",
       "editorUnnecessaryCode.border": "#00000000",
       "editorUnnecessaryCode.opacity": "rgba(36, 28, 23, 0.45)",
+    },
+  });
+
+  monaco.editor.defineTheme("openhands-diff-cobalt", {
+    base: "vs",
+    inherit: true,
+    rules: [
+      { token: "", foreground: "071E36" },
+      { token: "comment", foreground: "345E80", fontStyle: "italic" },
+      { token: "keyword", foreground: "084888", fontStyle: "bold" },
+      { token: "string", foreground: "074E28" },
+      { token: "number", foreground: "86140E" },
+      { token: "type", foreground: "3A2780" },
+      { token: "delimiter", foreground: "12385C" },
+    ],
+    colors: {
+      "editor.background": "#F4F9FD",
+      "editor.foreground": "#071E36",
+      "editorLineNumber.foreground": "#345E80",
+      "editorLineNumber.activeForeground": "#071E36",
+      "editor.selectionBackground": "#0848882E",
+      "editor.inactiveSelectionBackground": "#0848881A",
+      "editor.lineHighlightBackground": "#E7F3FC",
+      "editorGutter.background": "#F4F9FD",
+      "editorBracketHighlight.foreground1": "#12385C",
+      "editorBracketHighlight.foreground2": "#12385C",
+      "editorBracketHighlight.foreground3": "#12385C",
+      "diffEditor.insertedTextBackground": "#074E281F",
+      "diffEditor.removedTextBackground": "#86140E1F",
+      "diffEditor.insertedLineBackground": "#E3F3E8",
+      "diffEditor.removedLineBackground": "#F8E8E6",
+      "diffEditor.border": "#6E98BE",
+      "editorUnnecessaryCode.border": "#00000000",
+      "editorUnnecessaryCode.opacity": "rgba(7, 30, 54, 0.45)",
     },
   });
 };
