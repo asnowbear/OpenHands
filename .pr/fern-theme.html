@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fern — a selectable green theme</title>
+<style>
+  :root{
+    --fg:#1a1a1a; --muted:#5a5a5a; --subtle:#8a8a82;
+    --bg:#fdfdfb; --card:#ffffff; --elevated:#f7f6f1;
+    --accent:#1f6b3a; --accent-soft:#e5f4ea;
+    --rule:#e2e2dc; --rule-strong:#bdbcb4;
+    --code-bg:#f3f1ec; --warn:#b25b0e; --ok:#2f7a3a; --crit:#a02020;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans)}
+  body{line-height:1.6;font-size:16px}
+  .wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1180px;margin:0 auto;padding:32px 28px 96px}
+  nav.toc{position:sticky;top:24px;align-self:start;font-size:13px}
+  nav.toc h2{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  nav.toc ol{list-style:none;padding:0;margin:0;counter-reset:toc}
+  nav.toc li{counter-increment:toc;margin:4px 0}
+  nav.toc li::before{content:counter(toc) ". ";color:var(--muted)}
+  nav.toc a{color:var(--fg);text-decoration:none} nav.toc a:hover{color:var(--accent)}
+  header.title{border-bottom:1px solid var(--rule);padding-bottom:22px;margin-bottom:28px}
+  header.title .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  header.title h1{font-size:34px;margin:6px 0 4px;letter-spacing:-.01em}
+  header.title .sub{color:var(--muted);max-width:740px}
+  h2{font-size:22px;margin:44px 0 10px} h2 .num{color:var(--muted);font-weight:500;margin-right:8px}
+  h3{font-size:16px;margin:22px 0 8px}
+  code{font-family:var(--mono);font-size:.88em;background:var(--code-bg);padding:1px 5px;border-radius:3px}
+  pre{font-family:var(--mono);font-size:13px;background:var(--code-bg);padding:14px 16px;border-radius:6px;overflow-x:auto;border:1px solid var(--rule)}
+  pre code{background:transparent;padding:0}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font-weight:600;background:var(--code-bg)}
+  .callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;font-size:14.5px}
+  .callout.warn{border-color:var(--warn);background:#fbf1e6} .callout.note{border-color:var(--muted);background:#f3f1ec}
+  .fig{margin:18px 0 22px}
+  .fig svg{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:6px}
+  .fig figcaption{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
+  a.src{font-family:var(--mono);font-size:12px;color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+  details{border:1px solid var(--rule);border-radius:6px;margin:12px 0}
+  details>summary{cursor:pointer;padding:8px 12px;color:var(--muted);font-size:13px;list-style:none}
+  details>summary::-webkit-details-marker{display:none}
+  details>summary::before{content:"▸ "} details[open]>summary::before{content:"▾ "}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:99px;background:var(--elevated);border:1px solid var(--rule)}
+  @media(max-width:760px){.wrap{grid-template-columns:1fr}.ba{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc"><h2>Contents</h2><ol>
+  <li><a href="#decision">Fern joins the existing picker</a></li>
+  <li><a href="#api">ColorThemeKey gains fern</a></li>
+  <li><a href="#files">Where to look</a></li>
+  <li><a href="#palette">One definition, three renderers</a></li>
+  <li><a href="#contrast">Contrast stays on the tokens</a></li>
+  <li><a href="#risk">What this does not change</a></li>
+</ol></nav>
+<main>
+<header class="title">
+  <div class="eyebrow">Theme · additive</div>
+  <h1>Fern is a selectable green theme</h1>
+  <p class="sub">Settings → Application → Color Theme gains <strong>Fern</strong> (<code>fern</code>). Choosing it calls the existing <code>setColorTheme</code>, which paints UI tokens, Prism, Monaco, and xterm together. OpenHands-Neutral stays the default.</p>
+</header>
+
+<section id="decision">
+<h2><span class="num">1</span>Fern joins the existing picker</h2>
+<p>Canvas already builds the Color Theme menu from <code>COLOR_THEMES</code>. Fern is one more entry in that record, with <code>appearance: "light"</code>, so the same bootstrap, persistence, and embedded-root path that Paper uses now also applies a green palette.</p>
+<div class="callout">★ Additive only. No new settings key, no new i18n string, and no Agent Server change. The label <code>Fern</code> is the registry label, the same way <code>Paper</code> is. <a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/themes/color-theme/definitions/index.ts#L16">definitions/index.ts:16</a></div>
+<figure class="fig">
+<svg viewBox="0 0 960 280" role="img" aria-labelledby="f1-t f1-d">
+  <title id="f1-t">Color theme selection before and after Fern</title>
+  <desc id="f1-d">ThemeInput still calls setColorTheme. The registry grows by the fern key, which supplies UI tokens plus Prism, Monaco, and xterm palettes.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--subtle)"/></marker>
+    <marker id="arr-chg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--warn)"/></marker>
+    <linearGradient id="subj" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--accent)" stop-opacity=".10"/>
+      <stop offset="1" stop-color="var(--accent)" stop-opacity=".02"/>
+    </linearGradient>
+    <style>
+      .existing{fill:var(--code-bg);stroke:var(--subtle);stroke-width:1.4;stroke-dasharray:5 3}
+      .ex-title{font:700 13px var(--sans);fill:var(--muted)} .ex-detail{font:11.5px var(--mono);fill:var(--subtle)}
+      .new{fill:url(#subj);stroke:var(--accent);stroke-width:2}
+      .new-title{font:800 13px var(--sans);fill:var(--accent)} .detail{font:11.5px var(--mono);fill:var(--fg)}
+      .edge{stroke:var(--subtle);stroke-width:1.5;fill:none;marker-end:url(#arr)}
+      .edge-chg{stroke:var(--warn);stroke-width:1.8;fill:none;stroke-dasharray:5 3;marker-end:url(#arr-chg)}
+      .lbl{font:600 10.5px var(--mono);fill:var(--accent)}
+      .gap{font:700 11.5px var(--mono);fill:var(--warn)}
+    </style>
+  </defs>
+  <text class="ex-title" x="40" y="28">Before · six palettes</text>
+  <g>
+    <rect class="existing" x="40" y="48" width="200" height="64" rx="6"/>
+    <text class="ex-title" x="140" y="74" text-anchor="middle">ThemeInput</text>
+    <text class="ex-detail" x="140" y="94" text-anchor="middle">theme-input.tsx:18</text>
+    <path class="edge" d="M240,80 H300"/>
+    <rect class="existing" x="300" y="48" width="220" height="64" rx="6"/>
+    <text class="ex-title" x="410" y="74" text-anchor="middle">setColorTheme</text>
+    <text class="ex-detail" x="410" y="94" text-anchor="middle">runtime.ts:41</text>
+    <path class="edge" d="M520,80 H580"/>
+    <rect class="existing" x="580" y="40" width="340" height="80" rx="6"/>
+    <text class="ex-title" x="750" y="68" text-anchor="middle">COLOR_THEMES</text>
+    <text class="ex-detail" x="750" y="88" text-anchor="middle">neutral, deepsea, neo,</text>
+    <text class="ex-detail" x="750" y="104" text-anchor="middle">light-plus, solarized-light, paper</text>
+  </g>
+  <text class="new-title" x="40" y="168">After · same call, fern registered</text>
+  <g>
+    <rect class="existing" x="40" y="188" width="200" height="64" rx="6"/>
+    <text class="ex-title" x="140" y="214" text-anchor="middle">ThemeInput</text>
+    <text class="ex-detail" x="140" y="234" text-anchor="middle">unchanged owner</text>
+    <path class="edge" d="M240,220 H300"/>
+    <rect class="existing" x="300" y="188" width="220" height="64" rx="6"/>
+    <text class="ex-title" x="410" y="214" text-anchor="middle">setColorTheme("fern")</text>
+    <text class="ex-detail" x="410" y="234" text-anchor="middle">runtime.ts:41</text>
+    <path class="edge-chg" d="M520,220 H580"/>
+    <rect class="new" x="580" y="180" width="340" height="80" rx="6"/>
+    <text class="new-title" x="750" y="208" text-anchor="middle">COLOR_THEMES.fern</text>
+    <text class="detail" x="750" y="228" text-anchor="middle">UI tokens + Prism + Monaco + xterm</text>
+    <text class="detail" x="750" y="246" text-anchor="middle">index.ts:23</text>
+  </g>
+</svg>
+<figcaption>The picker does not grow a second writer. Fern is a new value on the registry the picker already reads.</figcaption>
+</figure>
+<p>14 files in the product commit · +432 / −79. Default remains <code>openhands-neutral</code>.</p>
+</section>
+
+<section id="api">
+<h2><span class="num">2</span>ColorThemeKey gains fern</h2>
+<div class="ba">
+<div>
+<h3>Before</h3>
+<pre><code>type ColorThemeKey =
+  | "openhands-deepsea"
+  | "openhands-neutral"
+  | "openhands-neo"
+  | "light-plus"
+  | "solarized-light"
+  | "paper";</code></pre>
+<p><a class="src" href="https://github.com/asnowbear/OpenHands/blob/d5b60a704b2cecfd6d11065fe6c0acb13e452fc1/src/themes/color-theme/types.ts#L4">types.ts:4 at d5b60a704</a></p>
+</div>
+<div>
+<h3>After</h3>
+<pre><code>type ColorThemeKey =
+  | "openhands-deepsea"
+  | "openhands-neutral"
+  | "openhands-neo"
+  | "light-plus"
+  | "solarized-light"
+  | "paper"
+  | "fern";</code></pre>
+<p><a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/themes/color-theme/types.ts#L4">types.ts:4 at 8cb4d36</a></p>
+</div>
+</div>
+<p>Compatibility is additive. Stored keys other than <code>fern</code> still resolve. An unknown stored key still falls back to OpenHands-Neutral. <code>Record&lt;ColorThemeKey, …&gt;</code> forces the Prism, Monaco, and xterm maps to name Fern explicitly, so it cannot inherit a dark code palette by omission.</p>
+</section>
+
+<section id="files">
+<h2><span class="num">3</span>Where to look</h2>
+<table>
+  <thead><tr><th>File</th><th></th><th>What changed</th></tr></thead>
+  <tbody>
+    <tr><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/themes/color-theme/definitions/fern.ts#L161">definitions/fern.ts</a></td><td><span class="tag">added</span></td><td><code>fern</code> definition: light appearance, grey scale, HeroUI channels, <code>--oh-*</code> tokens.</td></tr>
+    <tr><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/themes/color-theme/definitions/index.ts#L23">definitions/index.ts</a></td><td><span class="tag">changed</span></td><td>Registers <code>fern</code>. The settings menu is this list.</td></tr>
+    <tr><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/themes/syntax-highlighter-themes.ts#L54">syntax-highlighter-themes.ts</a></td><td><span class="tag">changed</span></td><td>Prism palette on <code>#e4f6e7</code>.</td></tr>
+    <tr><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/themes/terminal-themes.ts#L86">terminal-themes.ts</a></td><td><span class="tag">changed</span></td><td>All 16 ANSI slots, dark enough for the fern page.</td></tr>
+    <tr><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/components/features/diff-viewer/file-diff-viewer.tsx#L174">file-diff-viewer.tsx</a></td><td><span class="tag">changed</span></td><td>Monaco theme <code>openhands-diff-fern</code>.</td></tr>
+    <tr><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/__tests__/components/features/settings/app-settings/theme-input.test.tsx#L20">theme-input.test.tsx</a></td><td><span class="tag">added</span></td><td>Opens <code>color-theme-input</code>, chooses Fern, asserts persistence and the injected stylesheet.</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section id="palette">
+<h2><span class="num">4</span>One definition, three renderers</h2>
+<p>Fern is a pale fern page and one forest ink. Primary actions and the focus token are solid forest green with pale leaf text. Success, warning, and danger stay dark enough to read as text (forest, ochre, brick). Those status inks are not a second theme.</p>
+<table>
+  <thead><tr><th>Role</th><th>Token</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Page</td><td><code>--oh-background</code></td><td><code>#ddf3e1</code> · <a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/themes/color-theme/definitions/fern.ts#L90">fern.ts:90</a></td></tr>
+    <tr><td>Body ink</td><td><code>--oh-foreground</code></td><td><code>#0f2a1e</code> · <a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/themes/color-theme/definitions/fern.ts#L91">fern.ts:91</a></td></tr>
+    <tr><td>Primary</td><td><code>--oh-accent</code></td><td><code>#0f572e</code> on <code>#f3fcf4</code> · <a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/themes/color-theme/definitions/fern.ts#L117">fern.ts:117</a></td></tr>
+    <tr><td>Focus</td><td><code>--oh-focus</code></td><td><code>#106035</code> · <a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/themes/color-theme/definitions/fern.ts#L131">fern.ts:131</a></td></tr>
+  </tbody>
+</table>
+<p>CSS variables cannot be handed to Monaco or xterm, so those maps use the same inks as concrete colors. Prism comments, strings, and keywords are checked at 4.5:1 against the code surface. Every ANSI slot is checked at 4.5:1 against <code>--oh-color-base</code> and <code>--oh-surface</code>.</p>
+</section>
+
+<section id="contrast">
+<h2><span class="num">5</span>Contrast stays on the tokens</h2>
+<p>Because <code>appearance</code> is <code>light</code>, Fern enters the existing light-theme suites: body text on every panel surface, filled-button labels, outlined control borders, status badges, Markdown alert tints, and the focus token. The focus token clears 3:1 on base, secondary, raised, and hover surfaces. Body text clears 4.5:1 on those panels. The lowest body pair in the palette check is muted ink on the hover row, still above 5:1.</p>
+<div class="callout note">ⓘ The settings control’s 1px ring is the shared <code>focus-within</code> treatment, a translucent mix of <code>--oh-contrast</code>. The 3:1 contract measured here is <code>--oh-focus</code>, the token keyboard outlines read.</div>
+</section>
+
+<section id="risk">
+<h2><span class="num">6</span>What this does not change</h2>
+<ul>
+  <li>OpenHands-Neutral remains <code>DEFAULT_COLOR_THEME</code>. A saved Neutral, Paper, Light+, or Solarized Light selection is left alone.</li>
+  <li>Local and Cloud, OpenHands and ACP, and standard, planning, and delegated conversations all read this one theme owner. Standalone bootstrap and embedded roots keep their existing apply path.</li>
+  <li>No <code>minimumAgentServer</code> bump. No conversation payload, prompt, or tool change.</li>
+  <li>No new translation key. The English label is the registry string, matching Paper.</li>
+</ul>
+<div class="callout warn">⚠ Fern is light even when the operating system is dark, same as Paper and Light+. Switching back to a dark palette resets ANSI colors because every slot is set explicitly.</div>
+</section>
+</main>
+</div>
+</body>
+</html>

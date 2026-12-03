@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fern — a selectable green theme</title>
+<title>Icon action buttons</title>
 <style>
   :root{
     --fg:#1a1a1a; --muted:#5a5a5a; --subtle:#8a8a82;
     --bg:#fdfdfb; --card:#ffffff; --elevated:#f7f6f1;
-    --accent:#1f6b3a; --accent-soft:#e5f4ea;
+    --accent:#2b4eaa; --accent-soft:#e6ecfa;
     --rule:#e2e2dc; --rule-strong:#bdbcb4;
     --code-bg:#f3f1ec; --warn:#b25b0e; --ok:#2f7a3a; --crit:#a02020;
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -46,166 +46,174 @@
   details>summary::-webkit-details-marker{display:none}
   details>summary::before{content:"▸ "} details[open]>summary::before{content:"▾ "}
   .ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:99px;background:var(--elevated);border:1px solid var(--rule)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:99px;background:var(--elevated);color:var(--muted)}
   @media(max-width:760px){.wrap{grid-template-columns:1fr}.ba{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav class="toc"><h2>Contents</h2><ol>
-  <li><a href="#decision">Fern joins the existing picker</a></li>
-  <li><a href="#api">ColorThemeKey gains fern</a></li>
-  <li><a href="#files">Where to look</a></li>
-  <li><a href="#palette">One definition, three renderers</a></li>
-  <li><a href="#contrast">Contrast stays on the tokens</a></li>
-  <li><a href="#risk">What this does not change</a></li>
-</ol></nav>
-<main>
-<header class="title">
-  <div class="eyebrow">Theme · additive</div>
-  <h1>Fern is a selectable green theme</h1>
-  <p class="sub">Settings → Application → Color Theme gains <strong>Fern</strong> (<code>fern</code>). Choosing it calls the existing <code>setColorTheme</code>, which paints UI tokens, Prism, Monaco, and xterm together. OpenHands-Neutral stays the default.</p>
-</header>
+  <nav class="toc"><h2>Contents</h2><ol>
+    <li><a href="#changed">Action labels leave the face of the button</a></li>
+    <li><a href="#contract">Same click, name moves to aria-label</a></li>
+    <li><a href="#files">Where to look</a></li>
+    <li><a href="#git">Git pull, push, and PR</a></li>
+    <li><a href="#home">Home launcher and page adds</a></li>
+    <li><a href="#chat">Chat recovery and Build</a></li>
+    <li><a href="#kept">Text that stays</a></li>
+    <li><a href="#risk">Compatibility and risk</a></li>
+  </ol></nav>
+  <main>
+    <header class="title">
+      <div class="eyebrow">UI · Agent Canvas</div>
+      <h1>Action buttons keep their names, and drop the visible words</h1>
+      <p class="sub">Visible action buttons whose label named a verb now show an icon from the existing set. The same i18n string is the accessible name and the tooltip. Confirmations, form submits, links, and controls whose text is the data stay written out.</p>
+    </header>
 
-<section id="decision">
-<h2><span class="num">1</span>Fern joins the existing picker</h2>
-<p>Canvas already builds the Color Theme menu from <code>COLOR_THEMES</code>. Fern is one more entry in that record, with <code>appearance: "light"</code>, so the same bootstrap, persistence, and embedded-root path that Paper uses now also applies a green palette.</p>
-<div class="callout">★ Additive only. No new settings key, no new i18n string, and no Agent Server change. The label <code>Fern</code> is the registry label, the same way <code>Paper</code> is. <a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/themes/color-theme/definitions/index.ts#L16">definitions/index.ts:16</a></div>
-<figure class="fig">
-<svg viewBox="0 0 960 280" role="img" aria-labelledby="f1-t f1-d">
-  <title id="f1-t">Color theme selection before and after Fern</title>
-  <desc id="f1-d">ThemeInput still calls setColorTheme. The registry grows by the fern key, which supplies UI tokens plus Prism, Monaco, and xterm palettes.</desc>
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--subtle)"/></marker>
-    <marker id="arr-chg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="var(--warn)"/></marker>
-    <linearGradient id="subj" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="var(--accent)" stop-opacity=".10"/>
-      <stop offset="1" stop-color="var(--accent)" stop-opacity=".02"/>
-    </linearGradient>
-    <style>
-      .existing{fill:var(--code-bg);stroke:var(--subtle);stroke-width:1.4;stroke-dasharray:5 3}
-      .ex-title{font:700 13px var(--sans);fill:var(--muted)} .ex-detail{font:11.5px var(--mono);fill:var(--subtle)}
-      .new{fill:url(#subj);stroke:var(--accent);stroke-width:2}
-      .new-title{font:800 13px var(--sans);fill:var(--accent)} .detail{font:11.5px var(--mono);fill:var(--fg)}
-      .edge{stroke:var(--subtle);stroke-width:1.5;fill:none;marker-end:url(#arr)}
-      .edge-chg{stroke:var(--warn);stroke-width:1.8;fill:none;stroke-dasharray:5 3;marker-end:url(#arr-chg)}
-      .lbl{font:600 10.5px var(--mono);fill:var(--accent)}
-      .gap{font:700 11.5px var(--mono);fill:var(--warn)}
-    </style>
-  </defs>
-  <text class="ex-title" x="40" y="28">Before · six palettes</text>
-  <g>
-    <rect class="existing" x="40" y="48" width="200" height="64" rx="6"/>
-    <text class="ex-title" x="140" y="74" text-anchor="middle">ThemeInput</text>
-    <text class="ex-detail" x="140" y="94" text-anchor="middle">theme-input.tsx:18</text>
-    <path class="edge" d="M240,80 H300"/>
-    <rect class="existing" x="300" y="48" width="220" height="64" rx="6"/>
-    <text class="ex-title" x="410" y="74" text-anchor="middle">setColorTheme</text>
-    <text class="ex-detail" x="410" y="94" text-anchor="middle">runtime.ts:41</text>
-    <path class="edge" d="M520,80 H580"/>
-    <rect class="existing" x="580" y="40" width="340" height="80" rx="6"/>
-    <text class="ex-title" x="750" y="68" text-anchor="middle">COLOR_THEMES</text>
-    <text class="ex-detail" x="750" y="88" text-anchor="middle">neutral, deepsea, neo,</text>
-    <text class="ex-detail" x="750" y="104" text-anchor="middle">light-plus, solarized-light, paper</text>
-  </g>
-  <text class="new-title" x="40" y="168">After · same call, fern registered</text>
-  <g>
-    <rect class="existing" x="40" y="188" width="200" height="64" rx="6"/>
-    <text class="ex-title" x="140" y="214" text-anchor="middle">ThemeInput</text>
-    <text class="ex-detail" x="140" y="234" text-anchor="middle">unchanged owner</text>
-    <path class="edge" d="M240,220 H300"/>
-    <rect class="existing" x="300" y="188" width="220" height="64" rx="6"/>
-    <text class="ex-title" x="410" y="214" text-anchor="middle">setColorTheme("fern")</text>
-    <text class="ex-detail" x="410" y="234" text-anchor="middle">runtime.ts:41</text>
-    <path class="edge-chg" d="M520,220 H580"/>
-    <rect class="new" x="580" y="180" width="340" height="80" rx="6"/>
-    <text class="new-title" x="750" y="208" text-anchor="middle">COLOR_THEMES.fern</text>
-    <text class="detail" x="750" y="228" text-anchor="middle">UI tokens + Prism + Monaco + xterm</text>
-    <text class="detail" x="750" y="246" text-anchor="middle">index.ts:23</text>
-  </g>
-</svg>
-<figcaption>The picker does not grow a second writer. Fern is a new value on the registry the picker already reads.</figcaption>
-</figure>
-<p>14 files in the product commit · +432 / −79. Default remains <code>openhands-neutral</code>.</p>
-</section>
+    <section id="changed">
+      <h2><span class="num">1</span>Action labels leave the face of the button</h2>
+      <div class="callout">★ No Agent Server contract changes. <code>minimumAgentServer</code> stays put. The click handlers are the same functions; only the visible children of the button change. 38 files · +754 / −416.</div>
+      <p>The carrying example is <code>GitControlBarPullButton</code>. Before, the button painted an arrow and the word “Pull”. After, the arrow is the only visible child, and <code>aria-label</code> is <code>t(COMMON$PULL)</code>.</p>
+      <figure class="fig">
+        <svg viewBox="0 0 920 280" role="img" aria-labelledby="f1-t f1-d">
+          <title id="f1-t">Pull button before and after</title>
+          <desc id="f1-d">The visible Pull label moves into aria-label and a tooltip. The click still calls handlePullClick.</desc>
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 Z" fill="var(--subtle)"/></marker>
+            <marker id="arr-chg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 Z" fill="var(--warn)"/></marker>
+            <linearGradient id="subj" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="var(--accent)" stop-opacity=".10"/>
+              <stop offset="1" stop-color="var(--accent)" stop-opacity=".02"/>
+            </linearGradient>
+            <style>
+              .existing{fill:var(--code-bg);stroke:var(--subtle);stroke-width:1.4;stroke-dasharray:5 3}
+              .ex-title{font:700 13px var(--sans);fill:var(--muted)}
+              .ex-detail{font:11.5px var(--mono);fill:var(--subtle)}
+              .new{fill:url(#subj);stroke:var(--accent);stroke-width:2}
+              .new-title{font:800 13px var(--sans);fill:var(--accent)}
+              .detail{font:11.5px var(--mono);fill:var(--fg)}
+              .edge{stroke:var(--subtle);stroke-width:1.5;stroke-dasharray:5 3;fill:none}
+              .edge-chg{stroke:var(--warn);stroke-width:1.8;fill:none}
+              .lbl{font:600 10.5px var(--mono);fill:var(--accent)}
+              .gap{font:700 11.5px var(--mono);fill:var(--warn)}
+            </style>
+          </defs>
+          <text class="ex-title" x="210" y="28">Before</text>
+          <rect class="existing" x="40" y="48" width="340" height="88" rx="8"/>
+          <text class="ex-title" x="210" y="82" text-anchor="middle">button · icon + “Pull”</text>
+          <text class="ex-detail" x="210" y="104" text-anchor="middle">git-control-bar-pull-button.tsx:57</text>
+          <rect class="existing" x="40" y="160" width="340" height="72" rx="8"/>
+          <text class="ex-title" x="210" y="190" text-anchor="middle">handlePullClick()</text>
+          <text class="ex-detail" x="210" y="210" text-anchor="middle">unchanged</text>
+          <path class="edge" d="M210,136 L210,160" marker-end="url(#arr)"/>
 
-<section id="api">
-<h2><span class="num">2</span>ColorThemeKey gains fern</h2>
-<div class="ba">
-<div>
-<h3>Before</h3>
-<pre><code>type ColorThemeKey =
-  | "openhands-deepsea"
-  | "openhands-neutral"
-  | "openhands-neo"
-  | "light-plus"
-  | "solarized-light"
-  | "paper";</code></pre>
-<p><a class="src" href="https://github.com/asnowbear/OpenHands/blob/d5b60a704b2cecfd6d11065fe6c0acb13e452fc1/src/themes/color-theme/types.ts#L4">types.ts:4 at d5b60a704</a></p>
-</div>
-<div>
-<h3>After</h3>
-<pre><code>type ColorThemeKey =
-  | "openhands-deepsea"
-  | "openhands-neutral"
-  | "openhands-neo"
-  | "light-plus"
-  | "solarized-light"
-  | "paper"
-  | "fern";</code></pre>
-<p><a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/themes/color-theme/types.ts#L4">types.ts:4 at 8cb4d36</a></p>
-</div>
-</div>
-<p>Compatibility is additive. Stored keys other than <code>fern</code> still resolve. An unknown stored key still falls back to OpenHands-Neutral. <code>Record&lt;ColorThemeKey, …&gt;</code> forces the Prism, Monaco, and xterm maps to name Fern explicitly, so it cannot inherit a dark code palette by omission.</p>
-</section>
+          <text class="new-title" x="680" y="28">After</text>
+          <rect class="new" x="510" y="48" width="370" height="88" rx="8"/>
+          <text class="new-title" x="695" y="78" text-anchor="middle">button · arrow only</text>
+          <text class="detail" x="695" y="100" text-anchor="middle">aria-label = t(COMMON$PULL) · :45</text>
+          <rect class="new" x="510" y="160" width="370" height="72" rx="8"/>
+          <text class="new-title" x="695" y="190" text-anchor="middle">StyledTooltip(label)</text>
+          <text class="detail" x="695" y="210" text-anchor="middle">same string, not visible text</text>
+          <path class="edge-chg" d="M380,92 L510,92" marker-end="url(#arr-chg)"/>
+          <rect x="400" y="74" width="70" height="16" rx="5" fill="var(--elevated)" stroke="var(--rule)"/>
+          <text class="gap" x="435" y="86" text-anchor="middle">name moves</text>
+        </svg>
+        <figcaption>Fig 1 · The word leaves the button face. The click path does not.</figcaption>
+      </figure>
+      <p class="callout note">ⓘ Dashed boxes are the old render. Solid boxes are the new render. The orange edge is the only behavioral move: the translated string is no longer a text node.</p>
+    </section>
 
-<section id="files">
-<h2><span class="num">3</span>Where to look</h2>
-<table>
-  <thead><tr><th>File</th><th></th><th>What changed</th></tr></thead>
-  <tbody>
-    <tr><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/themes/color-theme/definitions/fern.ts#L161">definitions/fern.ts</a></td><td><span class="tag">added</span></td><td><code>fern</code> definition: light appearance, grey scale, HeroUI channels, <code>--oh-*</code> tokens.</td></tr>
-    <tr><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/themes/color-theme/definitions/index.ts#L23">definitions/index.ts</a></td><td><span class="tag">changed</span></td><td>Registers <code>fern</code>. The settings menu is this list.</td></tr>
-    <tr><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/themes/syntax-highlighter-themes.ts#L54">syntax-highlighter-themes.ts</a></td><td><span class="tag">changed</span></td><td>Prism palette on <code>#e4f6e7</code>.</td></tr>
-    <tr><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/themes/terminal-themes.ts#L86">terminal-themes.ts</a></td><td><span class="tag">changed</span></td><td>All 16 ANSI slots, dark enough for the fern page.</td></tr>
-    <tr><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/components/features/diff-viewer/file-diff-viewer.tsx#L174">file-diff-viewer.tsx</a></td><td><span class="tag">changed</span></td><td>Monaco theme <code>openhands-diff-fern</code>.</td></tr>
-    <tr><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/__tests__/components/features/settings/app-settings/theme-input.test.tsx#L20">theme-input.test.tsx</a></td><td><span class="tag">added</span></td><td>Opens <code>color-theme-input</code>, chooses Fern, asserts persistence and the injected stylesheet.</td></tr>
-  </tbody>
-</table>
-</section>
+    <section id="contract">
+      <h2><span class="num">2</span>Same click, name moves to aria-label</h2>
+      <p>There is no new component API and no wire change. Each converted button keeps its <code>onClick</code>, <code>data-testid</code>, and disabled rules.</p>
+      <div class="ba">
+        <div>
+          <h3>Before</h3>
+          <pre><code>button
+  children: icon + t(label)
+  accessible name: visible text</code></pre>
+          <p><a class="src" href="https://github.com/OpenHands/OpenHands/blob/df87a640248c30febd6368fea53b5679bb3bc49f/src/components/features/chat/git-control-bar-pull-button.tsx#L53">git-control-bar-pull-button.tsx:53</a></p>
+        </div>
+        <div>
+          <h3>After</h3>
+          <pre><code>StyledTooltip content=t(label)
+  button aria-label=t(label)
+    children: icon only</code></pre>
+          <p><a class="src" href="https://github.com/asnowbear/OpenHands/blob/ad709c4acdeae65345beea66bd41eb74a6f778fa/src/components/features/chat/git-control-bar-pull-button.tsx#L45">git-control-bar-pull-button.tsx:45</a></p>
+        </div>
+      </div>
+      <p>Compatibility verdict: additive presentation only. Local and Cloud, OpenHands and ACP, and standalone and embedded Canvas share these React components. No backend branch was added.</p>
+    </section>
 
-<section id="palette">
-<h2><span class="num">4</span>One definition, three renderers</h2>
-<p>Fern is a pale fern page and one forest ink. Primary actions and the focus token are solid forest green with pale leaf text. Success, warning, and danger stay dark enough to read as text (forest, ochre, brick). Those status inks are not a second theme.</p>
-<table>
-  <thead><tr><th>Role</th><th>Token</th><th>Value</th></tr></thead>
-  <tbody>
-    <tr><td>Page</td><td><code>--oh-background</code></td><td><code>#ddf3e1</code> · <a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/themes/color-theme/definitions/fern.ts#L90">fern.ts:90</a></td></tr>
-    <tr><td>Body ink</td><td><code>--oh-foreground</code></td><td><code>#0f2a1e</code> · <a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/themes/color-theme/definitions/fern.ts#L91">fern.ts:91</a></td></tr>
-    <tr><td>Primary</td><td><code>--oh-accent</code></td><td><code>#0f572e</code> on <code>#f3fcf4</code> · <a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/themes/color-theme/definitions/fern.ts#L117">fern.ts:117</a></td></tr>
-    <tr><td>Focus</td><td><code>--oh-focus</code></td><td><code>#106035</code> · <a class="src" href="https://github.com/asnowbear/OpenHands/blob/8cb4d36fcd9930fc10a2a2feba3045e92086f13d/src/themes/color-theme/definitions/fern.ts#L131">fern.ts:131</a></td></tr>
-  </tbody>
-</table>
-<p>CSS variables cannot be handed to Monaco or xterm, so those maps use the same inks as concrete colors. Prism comments, strings, and keywords are checked at 4.5:1 against the code surface. Every ANSI slot is checked at 4.5:1 against <code>--oh-color-base</code> and <code>--oh-surface</code>.</p>
-</section>
+    <section id="files">
+      <h2><span class="num">3</span>Where to look</h2>
+      <table>
+        <thead><tr><th>Area</th><th></th><th>What moved</th></tr></thead>
+        <tbody>
+          <tr><td>Git bar pull / push / PR</td><td><span class="tag">changed</span></td><td>Drop the word; keep the existing arrow or PR mark</td></tr>
+          <tr><td>Home open-workspace, plugins, git actions, VS Code</td><td><span class="tag">changed</span></td><td>Icon already present; label becomes the name</td></tr>
+          <tr><td>Add skill / plugin / secret / MCP / automation, Git sync nav, sync now</td><td><span class="tag">changed</span></td><td>Plus or refresh icon</td></tr>
+          <tr><td>Retry, dismiss, edit, reopen, stop/resume goal, compact, got it, build, back</td><td><span class="tag">changed</span></td><td>New icon from lucide or the existing pause/play/arrow set</td></tr>
+          <tr><td>Component tests</td><td><span class="tag">changed</span></td><td>Assert accessible name and that the click still fires</td></tr>
+          <tr><td><code>gitControlBarActionLabelClassName</code></td><td><span class="tag">removed</span></td><td>Only the three git action labels used it</td></tr>
+        </tbody>
+      </table>
+    </section>
 
-<section id="contrast">
-<h2><span class="num">5</span>Contrast stays on the tokens</h2>
-<p>Because <code>appearance</code> is <code>light</code>, Fern enters the existing light-theme suites: body text on every panel surface, filled-button labels, outlined control borders, status badges, Markdown alert tints, and the focus token. The focus token clears 3:1 on base, secondary, raised, and hover surfaces. Body text clears 4.5:1 on those panels. The lowest body pair in the palette check is muted ink on the hover row, still above 5:1.</p>
-<div class="callout note">ⓘ The settings control’s 1px ring is the shared <code>focus-within</code> treatment, a translucent mix of <code>--oh-contrast</code>. The 3:1 contract measured here is <code>--oh-focus</code>, the token keyboard outlines read.</div>
-</section>
+    <section id="git">
+      <h2><span class="num">4</span>Git pull, push, and PR stay the same prompts</h2>
+      <p><code>handlePullClick</code> still tracks and calls <code>onSuggestionsClick(getGitPullPrompt())</code>. Push and create-PR do the same with their existing prompt helpers. The fixed text widths (<code>w-19</code>, <code>w-31.5</code>) become <code>size-7</code> so the control matches the other 28px header icons.</p>
+      <p>Before: <a class="src" href="https://github.com/OpenHands/OpenHands/blob/df87a640248c30febd6368fea53b5679bb3bc49f/src/components/features/chat/git-control-bar-pull-button.tsx#L57">visible <code>t(COMMON$PULL)</code> at line 57</a>. After: <a class="src" href="https://github.com/asnowbear/OpenHands/blob/ad709c4acdeae65345beea66bd41eb74a6f778fa/src/components/features/chat/git-control-bar-pull-button.tsx#L36">label at line 36</a>, applied as <code>aria-label</code> at line 45. Push and PR follow the same shape in their sibling files.</p>
+    </section>
 
-<section id="risk">
-<h2><span class="num">6</span>What this does not change</h2>
-<ul>
-  <li>OpenHands-Neutral remains <code>DEFAULT_COLOR_THEME</code>. A saved Neutral, Paper, Light+, or Solarized Light selection is left alone.</li>
-  <li>Local and Cloud, OpenHands and ACP, and standard, planning, and delegated conversations all read this one theme owner. Standalone bootstrap and embedded roots keep their existing apply path.</li>
-  <li>No <code>minimumAgentServer</code> bump. No conversation payload, prompt, or tool change.</li>
-  <li>No new translation key. The English label is the registry string, matching Paper.</li>
-</ul>
-<div class="callout warn">⚠ Fern is light even when the operating system is dark, same as Paper and Light+. Switching back to a dark palette resets ANSI colors because every slot is set explicitly.</div>
-</section>
-</main>
+    <section id="home">
+      <h2><span class="num">5</span>Home launcher and page adds</h2>
+      <p><code>OpenLauncherButton</code> used to render the folder or repo mark plus “Open workspace” / “Open repository”. The words are gone. A disabled reason still wins the tooltip, which is what the home launcher test hovers.</p>
+      <p>Before: <a class="src" href="https://github.com/OpenHands/OpenHands/blob/df87a640248c30febd6368fea53b5679bb3bc49f/src/components/features/home/open-launcher-button.tsx#L57">label span at line 57</a>. After: <a class="src" href="https://github.com/asnowbear/OpenHands/blob/ad709c4acdeae65345beea66bd41eb74a6f778fa/src/components/features/home/open-launcher-button.tsx#L40">aria-label at line 40</a>.</p>
+      <p>Page-header adds (MCP, skills, plugins, secrets, automations) and the automations “Git sync” navigation button use <code>Plus</code> or <code>RefreshCw</code> inside <code>BrandButton</code> with <code>ariaLabel</code>. The automations add control keeps the chevron because it opens a menu (<code>aria-haspopup="menu"</code>).</p>
+      <p><a class="src" href="https://github.com/asnowbear/OpenHands/blob/ad709c4acdeae65345beea66bd41eb74a6f778fa/src/routes/automations-list.tsx#L829">automations-list.tsx:829</a> · <a class="src" href="https://github.com/asnowbear/OpenHands/blob/ad709c4acdeae65345beea66bd41eb74a6f778fa/src/routes/skills-settings.tsx#L191">skills-settings.tsx:191</a></p>
+    </section>
+
+    <section id="chat">
+      <h2><span class="num">6</span>Chat recovery and Build</h2>
+      <table>
+        <thead><tr><th>Control</th><th>Icon</th><th>Name</th></tr></thead>
+        <tbody>
+          <tr><td>Retry (message, banner, reconnect, startup)</td><td><code>RotateCcw</code></td><td><code>CHAT_INTERFACE$MESSAGE_RETRY</code></td></tr>
+          <tr><td>Dismiss a failed send</td><td><code>X</code></td><td><code>CHAT_INTERFACE$MESSAGE_DISMISS</code></td></tr>
+          <tr><td>Update credentials</td><td><code>KeyRound</code></td><td><code>ERROR$ACP_UPDATE_CREDENTIALS</code></td></tr>
+          <tr><td>Edit a failed launch</td><td><code>Pencil</code></td><td>existing edit label or <code>BUTTON$EDIT</code></td></tr>
+          <tr><td>Reopen a resolved conversation</td><td><code>FolderOpen</code></td><td><code>CHAT_INTERFACE$RESOLVED_REOPEN</code></td></tr>
+          <tr><td>Stop / resume a goal</td><td>existing pause / play icons</td><td><code>GOAL$STOP</code> / <code>GOAL$RESUME</code></td></tr>
+          <tr><td>Compact context</td><td><code>Minimize</code></td><td><code>CONVERSATION$COMPACT_CONTEXT</code></td></tr>
+          <tr><td>Got it</td><td>existing check</td><td><code>CHAT_INTERFACE$BTW_GOT_IT</code></td></tr>
+          <tr><td>Build the plan</td><td><code>Hammer</code></td><td><code>COMMON$BUILD</code>; tooltip still shows ⌘↩</td></tr>
+          <tr><td>Back button (not the link)</td><td><code>ArrowLeft</code></td><td>the string child, usually <code>BUTTON$BACK</code></td></tr>
+        </tbody>
+      </table>
+      <p>Build: <a class="src" href="https://github.com/asnowbear/OpenHands/blob/ad709c4acdeae65345beea66bd41eb74a6f778fa/src/components/features/chat/plan-preview.tsx#L130">plan-preview.tsx:130</a>. Retry: <a class="src" href="https://github.com/asnowbear/OpenHands/blob/ad709c4acdeae65345beea66bd41eb74a6f778fa/src/components/features/chat/chat-message.tsx#L285">chat-message.tsx:285</a>. Back, button variant only: <a class="src" href="https://github.com/asnowbear/OpenHands/blob/ad709c4acdeae65345beea66bd41eb74a6f778fa/src/components/shared/buttons/back-nav-button.tsx#L54">back-nav-button.tsx:54</a>. The <code>to</code> link variant still renders <code>BackNavButtonContent</code> with its text, including the 404 “Home” link.</p>
+    </section>
+
+    <section id="kept">
+      <h2><span class="num">7</span>Text that stays</h2>
+      <div class="callout warn">⚠ These were left as words on purpose. A later pass should not “finish” them without a new decision.</div>
+      <ul>
+        <li><strong>Confirm / Cancel / Delete dialogs</strong>, including agent Continue and Cancel. The words are the decision.</li>
+        <li><strong>Form submits</strong> such as Save, Rename, Create a plan, Start conversation, and Save and sync. The sentence is the explanation of that form.</li>
+        <li><strong>Links</strong>, including <code>BackNavButton</code> with <code>to</code> and sidebar entries such as New Chat.</li>
+        <li><strong>Text that is the content</strong>: repository and branch names, Code / Plan / Automate, the model and profile names, workspace mode, menu rows, Filters, and Group by status.</li>
+        <li><strong>“Start new conversation with this skill”</strong> and <strong>“Read more” / “View more”</strong>. No single icon says that sentence.</li>
+        <li><strong>Full-width “Check for updates”</strong>. Making it icon-only would restyle the update card, and the sentence is the action.</li>
+      </ul>
+    </section>
+
+    <section id="risk">
+      <h2><span class="num">8</span>Compatibility and risk</h2>
+      <p>Glanceability is the risk. A folder and a puzzle on the home composer are smaller than “Open workspace” and “Plugins”. Hover and screen readers still get the old strings. Tests that looked up those buttons by visible text now look them up by accessible name, and the click assertions still call the same handlers.</p>
+      <p>Verified in the mock Canvas (<code>npm run dev:mock</code> on <code>http://127.0.0.1:5173</code>), not against a live Agent Server or LLM. Unit tests covering the converted buttons passed. No settings shape, conversation payload, or server endpoint changed.</p>
+    </section>
+  </main>
 </div>
 </body>
 </html>
