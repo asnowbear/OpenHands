@@ -54,7 +54,7 @@ describe("terminal themes", () => {
     expect(terminalOptions).toEqual(original);
   });
 
-  it.each(["paper", "cobalt"] as const)(
+  it.each(["paper", "cobalt", "fern"] as const)(
     "keeps every %s ANSI color readable against its terminal surface",
     (key) => {
       const theme = getTerminalTheme(key, "#29241f");

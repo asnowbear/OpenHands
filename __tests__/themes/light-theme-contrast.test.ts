@@ -85,7 +85,13 @@ describe("cobalt white elements", () => {
   );
 });
 
-describe.each(["light-plus", "solarized-light", "paper", "cobalt"] as const)(
+describe.each([
+  "light-plus",
+  "solarized-light",
+  "paper",
+  "cobalt",
+  "fern",
+] as const)(
   "%s text contrast contract",
   (theme) => {
     it.each(BODY_TEXT)("%s meets WCAG AA on every panel surface", (text) => {

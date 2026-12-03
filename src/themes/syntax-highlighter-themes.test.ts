@@ -23,7 +23,7 @@ describe("getSyntaxHighlighterTheme", () => {
     expect(getSyntaxHighlighterTheme("openhands-neutral")).toBe(vscDarkPlus);
   });
 
-  it.each(["paper", "cobalt"] as const)(
+  it.each(["paper", "cobalt", "fern"] as const)(
     "keeps %s syntax text readable on its code surface",
     (theme) => {
       const palette = getSyntaxHighlighterTheme(theme);
