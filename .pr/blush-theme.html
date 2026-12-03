@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blush — a selectable pink color theme</title>
+<style>
+  :root{
+    --fg:#1a1a1a; --muted:#5a5a5a; --subtle:#8a8a82;
+    --bg:#fdfdfb; --card:#ffffff; --elevated:#f7f6f1;
+    --accent:#2b4eaa; --accent-soft:#e6ecfa;
+    --rule:#e2e2dc; --rule-strong:#bdbcb4;
+    --code-bg:#f3f1ec; --warn:#b25b0e; --ok:#2f7a3a; --crit:#a02020;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans)}
+  body{line-height:1.6;font-size:16px}
+  .wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1180px;margin:0 auto;padding:32px 28px 96px}
+  nav.toc{position:sticky;top:24px;align-self:start;font-size:13px}
+  nav.toc h2{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  nav.toc ol{list-style:none;padding:0;margin:0;counter-reset:toc}
+  nav.toc li{counter-increment:toc;margin:4px 0}
+  nav.toc li::before{content:counter(toc) ". ";color:var(--muted)}
+  nav.toc a{color:var(--fg);text-decoration:none} nav.toc a:hover{color:var(--accent)}
+  header.title{border-bottom:1px solid var(--rule);padding-bottom:22px;margin-bottom:28px}
+  header.title .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  header.title h1{font-size:34px;margin:6px 0 4px;letter-spacing:-.01em}
+  header.title .sub{color:var(--muted);max-width:740px}
+  h2{font-size:22px;margin:44px 0 10px} h2 .num{color:var(--muted);font-weight:500;margin-right:8px}
+  h3{font-size:16px;margin:22px 0 8px}
+  code{font-family:var(--mono);font-size:.88em;background:var(--code-bg);padding:1px 5px;border-radius:3px}
+  pre{font-family:var(--mono);font-size:13px;background:var(--code-bg);padding:14px 16px;border-radius:6px;overflow-x:auto;border:1px solid var(--rule)}
+  pre code{background:transparent;padding:0}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font-weight:600;background:var(--code-bg)}
+  .callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;font-size:14.5px}
+  .callout.warn{border-color:var(--warn);background:#fbf1e6} .callout.note{border-color:var(--muted);background:#f3f1ec}
+  .fig{margin:18px 0 22px}
+  .fig svg{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:6px}
+  .fig figcaption{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
+  a.src{font-family:var(--mono);font-size:12px;color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+  details{border:1px solid var(--rule);border-radius:6px;margin:12px 0}
+  details>summary{cursor:pointer;padding:8px 12px;color:var(--muted);font-size:13px;list-style:none}
+  details>summary::-webkit-details-marker{display:none}
+  details>summary::before{content:"▸ "} details[open]>summary::before{content:"▾ "}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .card{border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin:16px 0;background:var(--card)}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .tag.add{color:var(--ok)} .tag.edit{color:var(--warn)} .tag.mech{color:var(--muted)}
+  @media(max-width:760px){.wrap{grid-template-columns:1fr}.ba{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc"><h2>Contents</h2><ol>
+  <li><a href="#decision">Blush joins the registry</a></li>
+  <li><a href="#api">ColorThemeKey stays additive</a></li>
+  <li><a href="#files">Where to look</a></li>
+  <li><a href="#palette">The palette</a></li>
+  <li><a href="#renderers">Three renderers</a></li>
+  <li><a href="#risk">What stays put</a></li>
+</ol></nav>
+<main>
+<header class="title">
+  <div class="eyebrow">Feature · color theme</div>
+  <h1>Blush is a selectable pink theme</h1>
+  <p class="sub">Settings → Application → Color Theme gains <strong>Blush</strong> (<code>blush</code>). Choosing it calls the existing <code>setColorTheme</code>, which paints the UI tokens, Prism, Monaco, and the terminal. OpenHands-Neutral stays the default.</p>
+</header>
+
+<section id="decision">
+<h2><span class="num">1</span>Blush joins the registry</h2>
+<p>12 files · +331 / −31, on top of <a class="src" href="https://github.com/asnowbear/OpenHands/blob/d5b60a704b2cecfd6d11065fe6c0acb13e452fc1/src/themes/color-theme/definitions/index.ts#L15-L22">d5b60a704</a>. The picker is generated from <code>COLOR_THEMES</code>, so a registered definition shows up without a new translation key.</p>
+<div class="callout">★ Additive and local. No Agent Server change, no new persisted shape, and no <code>minimumAgentServer</code> bump. A stored <code>blush</code> key is accepted by the same <code>readPersistedColorTheme</code> allow-list as Paper.</div>
+<figure class="fig">
+<svg viewBox="0 0 960 420" role="img" aria-labelledby="f1-t f1-d">
+  <title id="f1-t">Theme selection before and after Blush</title>
+  <desc id="f1-d">Before, the registry listed six themes. After, blush is registered and the same setColorTheme path fans out to UI tokens, Prism, Monaco, and xterm.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="var(--subtle)"/></marker>
+    <marker id="arr-chg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="var(--warn)"/></marker>
+    <linearGradient id="subj" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--accent)" stop-opacity=".10"/>
+      <stop offset="1" stop-color="var(--accent)" stop-opacity=".02"/></linearGradient>
+    <style>
+      .existing{fill:var(--code-bg);stroke:var(--subtle);stroke-width:1.4;stroke-dasharray:5 3}
+      .ex-title{font:700 13px var(--sans);fill:var(--muted)} .ex-detail{font:11.5px var(--mono);fill:var(--subtle)}
+      .new{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+      .new-title{font:800 13px var(--sans);fill:var(--accent)} .detail{font:11.5px var(--mono);fill:var(--fg)}
+      .edge{stroke:var(--subtle);stroke-width:1.5;stroke-dasharray:5 3;fill:none}
+      .edge-chg{stroke:var(--warn);stroke-width:1.8;fill:none}
+      .lbl{font:600 10.5px var(--mono);fill:var(--accent)}
+      .gap{font:700 11.5px var(--mono);fill:var(--warn)}
+      .wash{fill:url(#subj);stroke:var(--accent);stroke-width:1.6}
+    </style>
+  </defs>
+  <text class="ex-title" x="200" y="28" text-anchor="middle">Before · six keys</text>
+  <text class="new-title" x="720" y="28" text-anchor="middle">After · blush added</text>
+  <rect class="existing" x="40" y="48" width="320" height="64" rx="6"/>
+  <text class="ex-title" x="200" y="74" text-anchor="middle">COLOR_THEMES</text>
+  <text class="ex-detail" x="200" y="94" text-anchor="middle">index.ts · no blush</text>
+  <rect class="existing" x="40" y="150" width="320" height="52" rx="6"/>
+  <text class="ex-title" x="200" y="182" text-anchor="middle">ThemeInput</text>
+  <text class="ex-detail" x="200" y="198" text-anchor="middle">items = AVAILABLE_COLOR_THEMES</text>
+  <path class="edge" d="M200,112 L200,150" marker-end="url(#arr)"/>
+  <rect class="existing" x="40" y="240" width="320" height="140" rx="6"/>
+  <text class="ex-title" x="200" y="268" text-anchor="middle">setColorTheme(key)</text>
+  <text class="ex-detail" x="200" y="290" text-anchor="middle">UI tokens · Prism · Monaco · xterm</text>
+  <text class="ex-detail" x="200" y="312" text-anchor="middle">exhaustive Record&lt;ColorThemeKey&gt;</text>
+  <text class="ex-detail" x="200" y="348" text-anchor="middle">runtime.ts:41</text>
+  <path class="edge" d="M200,202 L200,240" marker-end="url(#arr)"/>
+
+  <rect class="wash" x="560" y="48" width="360" height="88" rx="6"/>
+  <text class="new-title" x="740" y="78" text-anchor="middle">COLOR_THEMES</text>
+  <text class="detail" x="740" y="98" text-anchor="middle">index.ts:23 · blush</text>
+  <text class="detail" x="740" y="116" text-anchor="middle">label "Blush" · appearance "light"</text>
+  <rect class="new" x="560" y="168" width="360" height="52" rx="6"/>
+  <text class="new-title" x="740" y="190" text-anchor="middle">color-theme-input</text>
+  <text class="detail" x="740" y="208" text-anchor="middle">/settings/app · same dropdown</text>
+  <path class="edge-chg" d="M740,136 L740,168" marker-end="url(#arr-chg)"/>
+  <rect class="new" x="560" y="252" width="360" height="128" rx="6"/>
+  <text class="new-title" x="740" y="280" text-anchor="middle">setColorTheme("blush")</text>
+  <text class="detail" x="740" y="302" text-anchor="middle">--oh-* · Prism blush · Monaco blush</text>
+  <text class="detail" x="740" y="322" text-anchor="middle">xterm ANSI blush</text>
+  <text class="detail" x="740" y="352" text-anchor="middle">definitions/blush.ts:167</text>
+  <path class="edge-chg" d="M740,220 L740,252" marker-end="url(#arr-chg)"/>
+</svg>
+<figcaption>The picker already lists every registry entry. Blush is a new entry on that path, not a second theme store.</figcaption>
+</figure>
+<p>Select it at <code>/settings/app</code>, test id <code>color-theme-input</code>. <a class="src" href="https://github.com/asnowbear/OpenHands/blob/1bb2b508c5f23890faf4809b149ff932e54dcafb/src/components/features/settings/app-settings/theme-input.tsx#L21-L29">theme-input.tsx:21</a> still maps <code>AVAILABLE_COLOR_THEMES</code> into the dropdown and calls <a class="src" href="https://github.com/asnowbear/OpenHands/blob/1bb2b508c5f23890faf4809b149ff932e54dcafb/src/themes/color-theme/runtime.ts#L41-L44">setColorTheme</a>.</p>
+</section>
+
+<section id="api">
+<h2><span class="num">2</span>ColorThemeKey stays additive</h2>
+<div class="ba">
+<div>
+<h3>Before</h3>
+<pre><code>type ColorThemeKey =
+  | "openhands-deepsea"
+  | "openhands-neutral"
+  | "openhands-neo"
+  | "light-plus"
+  | "solarized-light"
+  | "paper";</code></pre>
+<p><a class="src" href="https://github.com/asnowbear/OpenHands/blob/d5b60a704b2cecfd6d11065fe6c0acb13e452fc1/src/themes/color-theme/types.ts#L3-L9">types.ts at d5b60a704</a></p>
+</div>
+<div>
+<h3>After</h3>
+<pre><code>type ColorThemeKey =
+  | "openhands-deepsea"
+  | "openhands-neutral"
+  | "openhands-neo"
+  | "light-plus"
+  | "solarized-light"
+  | "paper"
+  | "blush";</code></pre>
+<p><a class="src" href="https://github.com/asnowbear/OpenHands/blob/1bb2b508c5f23890faf4809b149ff932e54dcafb/src/themes/color-theme/types.ts#L3-L10">types.ts:3</a></p>
+</div>
+</div>
+<p>Compatibility is additive. Unknown stored keys still fall back to OpenHands-Neutral. <code>Record&lt;ColorThemeKey, …&gt;</code> on the Prism map, the terminal map, and <code>MONACO_THEME_NAMES</code> fails the build if a new key forgets a renderer.</p>
+</section>
+
+<section id="files">
+<h2><span class="num">3</span>Where to look</h2>
+<table>
+  <thead><tr><th>File</th><th></th><th>What changed</th></tr></thead>
+  <tbody>
+    <tr><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/1bb2b508c5f23890faf4809b149ff932e54dcafb/src/themes/color-theme/definitions/blush.ts#L167">definitions/blush.ts</a></td><td><span class="tag add">added</span></td><td>Palette: scale, HeroUI channels, <code>--oh-*</code> tokens, <code>appearance: "light"</code></td></tr>
+    <tr><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/1bb2b508c5f23890faf4809b149ff932e54dcafb/src/themes/color-theme/types.ts#L10">types.ts</a></td><td><span class="tag mech">mechanical</span></td><td><code>"blush"</code> on <code>ColorThemeKey</code></td></tr>
+    <tr><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/1bb2b508c5f23890faf4809b149ff932e54dcafb/src/themes/color-theme/definitions/index.ts#L23">definitions/index.ts</a></td><td><span class="tag mech">mechanical</span></td><td>Registers <code>blush</code> on <code>COLOR_THEMES</code></td></tr>
+    <tr><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/1bb2b508c5f23890faf4809b149ff932e54dcafb/src/themes/syntax-highlighter-themes.ts#L54">syntax-highlighter-themes.ts</a></td><td><span class="tag edit">changed</span></td><td>Prism palette for blush</td></tr>
+    <tr><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/1bb2b508c5f23890faf4809b149ff932e54dcafb/src/themes/terminal-themes.ts#L86">terminal-themes.ts</a></td><td><span class="tag edit">changed</span></td><td>All 16 ANSI slots</td></tr>
+    <tr><td><a class="src" href="https://github.com/asnowbear/OpenHands/blob/1bb2b508c5f23890faf4809b149ff932e54dcafb/src/components/features/diff-viewer/file-diff-viewer.tsx#L174">file-diff-viewer.tsx</a></td><td><span class="tag edit">changed</span></td><td><code>openhands-diff-blush</code> Monaco theme</td></tr>
+    <tr><td>theme tests</td><td><span class="tag edit">changed</span></td><td>Registered, selectable, and contrast-checked with the other light themes</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section id="palette">
+<h2><span class="num">4</span>The page is pink; the spot is not red</h2>
+<p><a class="src" href="https://github.com/asnowbear/OpenHands/blob/1bb2b508c5f23890faf4809b149ff932e54dcafb/src/themes/color-theme/definitions/blush.ts#L72">blush.ts</a> follows Paper’s structure: rose ink on a saturated pink page, primary actions in reverse, one spot color for links, focus, and danger. The spot is <code>#9b1460</code> (hue about 326, blue channel present). Paper’s spot is <code>#9a2616</code>, a red. Success stays olive and warning stays ochre.</p>
+<div class="callout note">ⓘ Body text <code>--oh-foreground</code> <code>#351026</code> on <code>--oh-color-base</code> <code>#fde1ee</code> is about 13.7:1. Focus <code>#9b1460</code> is at least 5.1:1 on base, modal, raised, and hover. The light-theme contrast suite covers Blush with the other light palettes.</div>
+<p>Row hover uses a lighter <code>--oh-interactive-hover-low</code> (<code>#feecf6</code>) so the existing automation-row class stays visible without a Blush-only selector. Headings keep the inherited face; Newsreader stays Paper-only.</p>
+</section>
+
+<section id="renderers">
+<h2><span class="num">5</span>Code and the terminal get their own inks</h2>
+<p>CSS variables cannot be handed to Monaco or xterm, so those maps are concrete colors, same as Paper.</p>
+<ul>
+  <li>Prism: <a class="src" href="https://github.com/asnowbear/OpenHands/blob/1bb2b508c5f23890faf4809b149ff932e54dcafb/src/themes/syntax-highlighter-themes.ts#L52-L104">syntax-highlighter-themes.ts:52</a> — rose keywords, olive strings, magenta-pink numbers, code surface <code>#feecf6</code>.</li>
+  <li>Monaco: <a class="src" href="https://github.com/asnowbear/OpenHands/blob/1bb2b508c5f23890faf4809b149ff932e54dcafb/src/components/features/diff-viewer/file-diff-viewer.tsx#L71">file-diff-viewer.tsx:71</a> and <a class="src" href="https://github.com/asnowbear/OpenHands/blob/1bb2b508c5f23890faf4809b149ff932e54dcafb/src/components/features/diff-viewer/file-diff-viewer.tsx#L174">:174</a> — <code>openhands-diff-blush</code>, base <code>vs</code>.</li>
+  <li>xterm: <a class="src" href="https://github.com/asnowbear/OpenHands/blob/1bb2b508c5f23890faf4809b149ff932e54dcafb/src/themes/terminal-themes.ts#L84-L113">terminal-themes.ts:84</a> — sixteen ANSI slots. Green, yellow, blue, and cyan keep their hues so terminal status still reads; red and magenta use the rose spot.</li>
+</ul>
+</section>
+
+<section id="risk">
+<h2><span class="num">6</span>What stays put</h2>
+<p>One owner: <code>setColorTheme</code> writes the selection and the override stylesheet. React still reads it through <code>useColorTheme</code>. Local and Cloud, OpenHands and ACP, and standalone and embedded Canvas all share that stylesheet; embedded roots still wait until a palette is applied.</p>
+<div class="callout warn">⚠ Blush is light even when the operating system is dark, same as Paper, Light+, and Solarized Light. Switching back to a dark theme resets ANSI colors because every slot is set explicitly.</div>
+<p>No Ember or Cobalt keys were added. No i18n key was added; the label is the English proper noun <code>Blush</code>, the same pattern as <code>Paper</code>.</p>
+</section>
+</main>
+</div>
+</body>
+</html>
