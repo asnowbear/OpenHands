@@ -81,6 +81,27 @@ const paper: ITheme = {
   selectionBackground: "rgba(154, 38, 22, 0.18)",
 };
 
+// ANSI inks stay light enough to read on lacquer. Bright slots are one step lighter.
+const crimson: ITheme = {
+  black: "#3A040A",
+  red: "#FF8A98",
+  green: "#8EE8A8",
+  yellow: "#FFE08A",
+  blue: "#C9D4FF",
+  magenta: "#FFB0E0",
+  cyan: "#8EE8D4",
+  white: "#FFE4E8",
+  brightBlack: "#F8C8D0",
+  brightRed: "#FFC2CC",
+  brightGreen: "#CFF6D8",
+  brightYellow: "#FFE6A6",
+  brightBlue: "#E0E6FF",
+  brightMagenta: "#FFD0E8",
+  brightCyan: "#C8F6EA",
+  brightWhite: "#FFF5F6",
+  selectionBackground: "rgba(255, 75, 100, 0.28)",
+};
+
 const palettes: Record<ColorThemeKey, ITheme> = {
   "openhands-deepsea": dark,
   "openhands-neutral": dark,
@@ -88,6 +109,7 @@ const palettes: Record<ColorThemeKey, ITheme> = {
   "light-plus": light,
   "solarized-light": solarized,
   paper,
+  crimson,
 };
 
 export function getTerminalTheme(

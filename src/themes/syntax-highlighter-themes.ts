@@ -49,6 +49,49 @@ const paper: typeof vs = {
   italic: { fontStyle: "italic" },
 };
 
+// Crimson sets code on lacquer: rose text, scarlet keywords, mint strings.
+const crimson: typeof vs = {
+  'code[class*="language-"]': {
+    ...vs['code[class*="language-"]'],
+    color: "#FFF5F6",
+  },
+  'pre[class*="language-"]': {
+    ...vs['pre[class*="language-"]'],
+    color: "#FFF5F6",
+    backgroundColor: "#540018",
+    border: "1px solid #7A2436",
+  },
+  comment: { color: "#E4A8B4", fontStyle: "italic" },
+  prolog: { color: "#E4A8B4" },
+  doctype: { color: "#E4A8B4" },
+  cdata: { color: "#E4A8B4" },
+  punctuation: { color: "#FFD4DC" },
+  operator: { color: "#FFD4DC" },
+  keyword: { color: "#FF8AA0", fontWeight: "bold" },
+  atrule: { color: "#FF8AA0", fontWeight: "bold" },
+  tag: { color: "#FF8AA0", fontWeight: "bold" },
+  deleted: { color: "#FFC8D4" },
+  string: { color: "#CFF6D8" },
+  char: { color: "#CFF6D8" },
+  inserted: { color: "#CFF6D8" },
+  "attr-value": { color: "#CFF6D8" },
+  number: { color: "#FFE6A6" },
+  boolean: { color: "#FFE6A6" },
+  constant: { color: "#FFE6A6" },
+  symbol: { color: "#FFE6A6" },
+  function: { color: "#FFD0E8" },
+  "class-name": { color: "#FFD0E8" },
+  builtin: { color: "#FFD0E8" },
+  selector: { color: "#FFD4BC" },
+  property: { color: "#FFD4BC" },
+  "attr-name": { color: "#FFD4BC" },
+  url: { color: "#FFE4E8" },
+  regex: { color: "#FFE6A6" },
+  important: { color: "#FFE6A6", fontWeight: "bold" },
+  bold: { fontWeight: "bold" },
+  italic: { fontStyle: "italic" },
+};
+
 // Exhaustive: adding a Canvas theme requires an explicit syntax palette.
 const SYNTAX_THEMES: Record<ColorThemeKey, typeof vs> = {
   "openhands-deepsea": vscDarkPlus,
@@ -57,6 +100,7 @@ const SYNTAX_THEMES: Record<ColorThemeKey, typeof vs> = {
   "light-plus": vs,
   "solarized-light": solarizedlight,
   paper,
+  crimson,
 };
 
 export function getSyntaxHighlighterTheme(theme: ColorThemeKey) {
