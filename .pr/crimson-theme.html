@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crimson color theme</title>
+<style>
+  :root{
+    --fg:#1a1a1a; --muted:#5a5a5a; --subtle:#8a8a82;
+    --bg:#fdfdfb; --card:#ffffff; --elevated:#f7f6f1;
+    --accent:#8d1d32; --accent-soft:#f8e8eb;
+    --rule:#e2e2dc; --rule-strong:#bdbcb4;
+    --code-bg:#f3f1ec; --warn:#b25b0e; --ok:#2f7a3a; --crit:#a02020;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans)}
+  body{line-height:1.6;font-size:16px}
+  .wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1180px;margin:0 auto;padding:32px 28px 96px}
+  nav.toc{position:sticky;top:24px;align-self:start;font-size:13px}
+  nav.toc h2{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  nav.toc ol{list-style:none;padding:0;margin:0;counter-reset:toc}
+  nav.toc li{counter-increment:toc;margin:4px 0}
+  nav.toc li::before{content:counter(toc) ". ";color:var(--muted)}
+  nav.toc a{color:var(--fg);text-decoration:none} nav.toc a:hover{color:var(--accent)}
+  header.title{border-bottom:1px solid var(--rule);padding-bottom:22px;margin-bottom:28px}
+  header.title .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  header.title h1{font-size:34px;margin:6px 0 4px;letter-spacing:-.01em}
+  header.title .sub{color:var(--muted);max-width:740px}
+  h2{font-size:22px;margin:44px 0 10px} h2 .num{color:var(--muted);font-weight:500;margin-right:8px}
+  h3{font-size:16px;margin:22px 0 8px}
+  code{font-family:var(--mono);font-size:.88em;background:var(--code-bg);padding:1px 5px;border-radius:3px}
+  pre{font-family:var(--mono);font-size:13px;background:var(--code-bg);padding:14px 16px;border-radius:6px;overflow-x:auto;border:1px solid var(--rule)}
+  pre code{background:transparent;padding:0}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font-weight:600;background:var(--code-bg)}
+  .callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;font-size:14.5px}
+  .callout.warn{border-color:var(--warn);background:#fbf1e6}
+  .fig{margin:18px 0 22px}
+  .fig svg{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:6px}
+  .fig figcaption{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
+  a.src{font-family:var(--mono);font-size:12px;color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+  details{border:1px solid var(--rule);border-radius:6px;margin:12px 0}
+  details>summary{cursor:pointer;padding:8px 12px;color:var(--muted);font-size:13px}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:99px;background:var(--elevated);border:1px solid var(--rule)}
+  @media(max-width:760px){.wrap{grid-template-columns:1fr}.ba{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="toc"><h2>Contents</h2><ol>
+    <li><a href="#what">Crimson joins the registry</a></li>
+    <li><a href="#api">ColorThemeKey grows by one</a></li>
+    <li><a href="#files">Where to look</a></li>
+    <li><a href="#palette">The lacquer palette</a></li>
+    <li><a href="#renderers">Three renderers, one key</a></li>
+    <li><a href="#risk">What stays the same</a></li>
+  </ol></nav>
+  <main>
+    <header class="title">
+      <div class="eyebrow">Design note · color themes</div>
+      <h1>Crimson is a selectable dark red theme</h1>
+      <p class="sub">Settings → Application → Color Theme gains one option, <strong>Crimson</strong> (<code>crimson</code>). Choosing it calls the existing <code>setColorTheme</code> path. The page, code, diffs, and terminal all use that palette. OpenHands-Neutral stays the default.</p>
+    </header>
+
+    <section id="what">
+      <h2><span class="num">1</span>Crimson joins the registry</h2>
+      <div class="callout">★ Additive only. <code>ColorThemeKey</code> gains <code>"crimson"</code>. Stored keys for the six existing themes still resolve. An unknown key still falls back to <code>openhands-neutral</code>. No Agent Server contract change, so <code>minimumAgentServer</code> stays put. <a class="src" href="https://github.com/asnowbear/OpenHands/blob/dd52f94f37228b786ff43590a9b1c49cebe849a4/src/themes/color-theme/types.ts#L3">types.ts:3</a></div>
+      <p>11 files · +365 / −15 in the theme commit. The picker is generated from <code>COLOR_THEMES</code>, so a new registry entry is what makes the option appear. <a class="src" href="https://github.com/asnowbear/OpenHands/blob/dd52f94f37228b786ff43590a9b1c49cebe849a4/src/components/features/settings/app-settings/theme-input.tsx#L18">theme-input.tsx:18</a></p>
+
+      <div class="fig">
+        <svg viewBox="0 0 880 280" role="img" aria-label="Before and after the theme selection path">
+          <text x="20" y="28" font-family="ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="#1a1a1a">Before</text>
+          <text x="460" y="28" font-family="ui-sans-serif,sans-serif" font-size="14" font-weight="700" fill="#1a1a1a">After</text>
+          <line x1="440" y1="16" x2="440" y2="268" stroke="#e2e2dc"/>
+          <rect x="20" y="48" width="180" height="44" rx="6" fill="#f7f6f1" stroke="#bdbcb4"/>
+          <text x="110" y="75" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" fill="#1a1a1a">ThemeInput</text>
+          <rect x="220" y="48" width="190" height="44" rx="6" fill="#f7f6f1" stroke="#bdbcb4"/>
+          <text x="315" y="68" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#1a1a1a">COLOR_THEMES</text>
+          <text x="315" y="84" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#5a5a5a">6 keys, no crimson</text>
+          <path d="M200 70 H220" stroke="#5a5a5a" fill="none"/>
+          <rect x="20" y="140" width="390" height="100" rx="6" fill="#fff" stroke="#bdbcb4"/>
+          <text x="32" y="164" font-family="ui-monospace,monospace" font-size="12" fill="#1a1a1a">SYNTAX_THEMES · MONACO_THEME_NAMES · palettes</text>
+          <text x="32" y="186" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#5a5a5a">Record&lt;ColorThemeKey, …&gt; — exhaustive</text>
+          <text x="32" y="208" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#5a5a5a">A new key does not compile until each map has an entry</text>
+          <rect x="460" y="48" width="180" height="44" rx="6" fill="#f7f6f1" stroke="#bdbcb4"/>
+          <text x="550" y="75" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" fill="#1a1a1a">ThemeInput</text>
+          <rect x="660" y="44" width="196" height="52" rx="6" fill="#f8e8eb" stroke="#8d1d32" stroke-width="2"/>
+          <text x="758" y="66" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#8d1d32">COLOR_THEMES</text>
+          <text x="758" y="84" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#8d1d32">+ crimson</text>
+          <path d="M640 70 H660" stroke="#8d1d32" stroke-width="2" fill="none"/>
+          <rect x="460" y="140" width="396" height="100" rx="6" fill="#fff" stroke="#8d1d32" stroke-width="2"/>
+          <text x="472" y="164" font-family="ui-monospace,monospace" font-size="12" fill="#1a1a1a">same three maps</text>
+          <text x="472" y="186" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#8d1d32">each has an explicit crimson palette</text>
+          <text x="472" y="208" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#5a5a5a">setColorTheme("crimson") still persists + injects CSS</text>
+        </svg>
+        <figcaption>The picker, the CSS injector, and the three concrete-color renderers share one key. The new node is the registry entry and the three palette slots.</figcaption>
+      </div>
+    </section>
+
+    <section id="api">
+      <h2><span class="num">2</span>ColorThemeKey grows by one</h2>
+      <p>Compatibility: additive. <code>DEFAULT_COLOR_THEME</code> remains <code>"openhands-neutral"</code>.</p>
+      <div class="ba">
+        <div>
+          <h3>Before</h3>
+          <pre><code>type ColorThemeKey =
+  | "openhands-deepsea"
+  | "openhands-neutral"
+  | "openhands-neo"
+  | "light-plus"
+  | "solarized-light"
+  | "paper";</code></pre>
+          <p><a class="src" href="https://github.com/asnowbear/OpenHands/blob/d5b60a704b2cecfd6d11065fe6c0acb13e452fc1/src/themes/color-theme/types.ts#L3">types.ts:3 at d5b60a70</a></p>
+        </div>
+        <div>
+          <h3>After</h3>
+          <pre><code>type ColorThemeKey =
+  | "openhands-deepsea"
+  | "openhands-neutral"
+  | "openhands-neo"
+  | "light-plus"
+  | "solarized-light"
+  | "paper"
+  | "crimson";</code></pre>
+          <p><a class="src" href="https://github.com/asnowbear/OpenHands/blob/dd52f94f37228b786ff43590a9b1c49cebe849a4/src/themes/color-theme/types.ts#L3">types.ts:3 at dd52f94f</a></p>
+        </div>
+      </div>
+      <p><code>ThemeInput</code> does not grow a branch. It maps <code>AVAILABLE_COLOR_THEMES</code> and calls <code>setColorTheme</code>. The label <code>"Crimson"</code> is a proper noun, the same way <code>"Paper"</code> is, so there is no new i18n key. <a class="src" href="https://github.com/asnowbear/OpenHands/blob/dd52f94f37228b786ff43590a9b1c49cebe849a4/src/themes/color-theme/definitions/crimson.ts#L148">crimson.ts:148</a></p>
+    </section>
+
+    <section id="files">
+      <h2><span class="num">3</span>Where to look</h2>
+      <table>
+        <thead><tr><th>File</th><th></th><th>What changed</th></tr></thead>
+        <tbody>
+          <tr><td><code>definitions/crimson.ts</code></td><td><span class="tag">added</span></td><td>Scale, HeroUI channels, <code>--oh-*</code> tokens, appearance <code>dark</code></td></tr>
+          <tr><td><code>types.ts</code> · <code>definitions/index.ts</code></td><td><span class="tag">changed</span></td><td>Key and <code>COLOR_THEMES</code> entry</td></tr>
+          <tr><td><code>syntax-highlighter-themes.ts</code></td><td><span class="tag">changed</span></td><td>Prism palette, not <code>vscDarkPlus</code></td></tr>
+          <tr><td><code>terminal-themes.ts</code></td><td><span class="tag">changed</span></td><td>All 16 ANSI slots</td></tr>
+          <tr><td><code>file-diff-viewer.tsx</code></td><td><span class="tag">changed</span></td><td><code>openhands-diff-crimson</code></td></tr>
+          <tr><td>runtime + diff tests, focus e2e list, README</td><td><span class="tag">changed</span></td><td>Registration, selection, contrast, docs</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="palette">
+      <h2><span class="num">4</span>The lacquer palette</h2>
+      <p><code>crimson</code> sets appearance to <code>dark</code> and overrides the semantic <code>--oh-*</code> tokens instead of leaving the neutral greys in place. Page background <code>#480612</code>, panels <code>#540018</code>, text <code>#FFF5F6</code>, actions <code>#FF4B64</code> with dark ink <code>#3A040A</code>, focus <code>#FFF0F2</code>. <a class="src" href="https://github.com/asnowbear/OpenHands/blob/dd52f94f37228b786ff43590a9b1c49cebe849a4/src/themes/color-theme/definitions/crimson.ts#L71">crimson.ts:71</a></p>
+      <p>Body text on the panel surfaces is held to 4.5:1 by the existing theme contrast suite, which walks every registered theme. The focus ring is held to 3:1 on base, secondary, raised, and hover. The context-meter track uses <code>--oh-context-window-track-weight: 45%</code> so the ring still clears 3:1 on the dark red composer surface. <a class="src" href="https://github.com/asnowbear/OpenHands/blob/dd52f94f37228b786ff43590a9b1c49cebe849a4/src/themes/color-theme/definitions/crimson.ts#L112">crimson.ts:112</a></p>
+      <p>Status fills stay light (mint, gold, rose) with dark button labels, so a scarlet page can still show success, warning, and danger as text. <code>--oh-divider</code> is left as <code>var(--oh-border-subtle)</code>, which is what the dark-theme divider check requires.</p>
+    </section>
+
+    <section id="renderers">
+      <h2><span class="num">5</span>Three renderers, one key</h2>
+      <p>CSS variables cannot be passed to Prism, Monaco, or xterm, so each map is a concrete palette keyed by <code>ColorThemeKey</code>. Crimson does not reuse <code>vscDarkPlus</code> or the shared dark ANSI theme.</p>
+      <ul>
+        <li>Prism background <code>#540018</code>, rose/scarlet/mint/gold token colors, each 4.5:1 on that surface. <a class="src" href="https://github.com/asnowbear/OpenHands/blob/dd52f94f37228b786ff43590a9b1c49cebe849a4/src/themes/syntax-highlighter-themes.ts#L96">syntax-highlighter-themes.ts:96</a></li>
+        <li>Monaco theme <code>openhands-diff-crimson</code> (<code>vs-dark</code>), including diff line backgrounds that keep those inks at 4.5:1. <a class="src" href="https://github.com/asnowbear/OpenHands/blob/dd52f94f37228b786ff43590a9b1c49cebe849a4/src/components/features/diff-viewer/file-diff-viewer.tsx#L71">file-diff-viewer.tsx:71</a> · <a class="src" href="https://github.com/asnowbear/OpenHands/blob/dd52f94f37228b786ff43590a9b1c49cebe849a4/src/components/features/diff-viewer/file-diff-viewer.tsx#L174">:174</a></li>
+        <li>xterm: 16 ANSI slots plus a rose selection. <a class="src" href="https://github.com/asnowbear/OpenHands/blob/dd52f94f37228b786ff43590a9b1c49cebe849a4/src/themes/terminal-themes.ts#L105">terminal-themes.ts:105</a></li>
+      </ul>
+      <p>Selection is covered by rendering <code>ThemeInput</code>, choosing Crimson, and asserting <code>data-color-theme="crimson"</code>, persistence, and the injected <code>--oh-background</code>. <a class="src" href="https://github.com/asnowbear/OpenHands/blob/dd52f94f37228b786ff43590a9b1c49cebe849a4/__tests__/themes/color-theme-runtime.test.tsx#L27">color-theme-runtime.test.tsx:27</a></p>
+    </section>
+
+    <section id="risk">
+      <h2><span class="num">6</span>What stays the same</h2>
+      <p>The theme is browser state owned by <code>setColorTheme</code> / <code>useColorTheme</code>. Local and Cloud, OpenHands and ACP, and every conversation kind share that one client path. Standalone Canvas applies it on the app root; an embedded root still uses the palette only after <code>applyColorTheme</code> runs. Switching back to Neutral replaces the injected sheet, so Crimson’s HeroUI overrides do not stick.</p>
+      <div class="callout warn">The page background is a deep crimson (<code>#480612</code>, measured <code>rgb(72, 6, 18)</code> in the mock app), not a bright red fill. Bright scarlet is reserved for actions, links, and focus so body text can stay at 4.5:1.</div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
