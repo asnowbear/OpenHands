@@ -1,8 +1,11 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AgentServerUIRoot } from "#/components/providers/agent-server-ui-root";
+import { ThemeInput } from "#/components/features/settings/app-settings/theme-input";
 import {
   AVAILABLE_COLOR_THEMES,
+  COLOR_THEMES,
   COLOR_THEME_BOOTSTRAP_SCRIPT,
   DEFAULT_COLOR_THEME,
   applyColorTheme,
@@ -11,6 +14,8 @@ import {
   setColorTheme,
   subscribeColorTheme,
 } from "#/themes/color-themes";
+import { getSyntaxHighlighterTheme } from "#/themes/syntax-highlighter-themes";
+import { getTerminalTheme } from "#/themes/terminal-themes";
 
 describe("color themes", () => {
   beforeEach(() => {
@@ -18,6 +23,40 @@ describe("color themes", () => {
     applyColorTheme(DEFAULT_COLOR_THEME);
   });
   afterEach(cleanup);
+
+  it("registers Crimson and applies it from the color theme picker", async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <AgentServerUIRoot data-testid="scope">Canvas</AgentServerUIRoot>
+        <ThemeInput />
+      </>,
+    );
+
+    expect(AVAILABLE_COLOR_THEMES).toEqual(
+      expect.arrayContaining([{ key: "crimson", label: "Crimson" }]),
+    );
+    expect(COLOR_THEMES.crimson.appearance).toBe("dark");
+
+    await user.click(screen.getByTestId("color-theme-input"));
+    await user.click(await screen.findByText("Crimson"));
+
+    const scope = screen.getByTestId("scope");
+    expect(scope).toHaveAttribute("data-color-theme", "crimson");
+    expect(scope).toHaveAttribute("data-color-scheme", "dark");
+    expect(scope.firstElementChild).toHaveClass("dark");
+    expect(readPersistedColorTheme()).toBe("crimson");
+    const css =
+      document.getElementById("oh-color-theme-override")?.textContent ?? "";
+    expect(css).toContain("color-scheme: dark");
+    expect(css).toContain("--oh-background: #480612");
+    expect(css).toContain("--oh-focus: #FFF0F2");
+    expect(
+      getSyntaxHighlighterTheme("crimson")['pre[class*="language-"]']
+        .backgroundColor,
+    ).toBe("#540018");
+    expect(getTerminalTheme("crimson", "#FFF5F6").red).toBe("#FF8A98");
+  });
 
   it("offers the built-in light palettes", () => {
     expect(AVAILABLE_COLOR_THEMES).toEqual(

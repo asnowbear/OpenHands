@@ -126,6 +126,46 @@ describe("FileDiffViewer", () => {
     );
   });
 
+  it("switches diff editors to Crimson", async () => {
+    const user = userEvent.setup();
+    render(<FileDiffViewer path="src/index.ts" type="M" />);
+    await expand(user);
+
+    act(() => applyColorTheme("crimson"));
+    expect(screen.getByTestId("file-diff-viewer")).toHaveAttribute(
+      "data-theme",
+      "openhands-diff-crimson",
+    );
+    const definition = defineTheme.mock.calls.find(
+      ([name]) => name === "openhands-diff-crimson",
+    )?.[1];
+    expect(definition?.base).toBe("vs-dark");
+    const luminance = (hex: string) => {
+      const channels = [1, 3, 5].map((offset) => {
+        const channel =
+          Number.parseInt(hex.slice(offset, offset + 2), 16) / 255;
+        return channel <= 0.04045
+          ? channel / 12.92
+          : ((channel + 0.055) / 1.055) ** 2.4;
+      });
+      return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+    };
+    for (const background of [
+      "editor.background",
+      "diffEditor.insertedLineBackground",
+      "diffEditor.removedLineBackground",
+    ]) {
+      const surface = luminance(definition.colors[background]);
+      for (const rule of definition.rules) {
+        const ink = luminance(`#${rule.foreground}`);
+        expect(
+          (Math.max(ink, surface) + 0.05) / (Math.min(ink, surface) + 0.05),
+          `${rule.token || "default text"} on ${background}`,
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
   it("caps opened editor panes at 600px", () => {
     expect(MAX_DIFF_EDITOR_HEIGHT_PX).toBe(600);
   });
