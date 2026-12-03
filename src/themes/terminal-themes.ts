@@ -81,6 +81,28 @@ const paper: ITheme = {
   selectionBackground: "rgba(154, 38, 22, 0.18)",
 };
 
+// ANSI inks stay legible on the blue page. "white" is faded navy, and the
+// bright row prints one shade heavier.
+const cobalt: ITheme = {
+  black: "#071E36",
+  red: "#86140E",
+  green: "#074E28",
+  yellow: "#5A3C00",
+  blue: "#084888",
+  magenta: "#3A2780",
+  cyan: "#0C4E6C",
+  white: "#2E587C",
+  brightBlack: "#1A4870",
+  brightRed: "#70100C",
+  brightGreen: "#063E20",
+  brightYellow: "#4A3200",
+  brightBlue: "#05366C",
+  brightMagenta: "#2E1E68",
+  brightCyan: "#0A4060",
+  brightWhite: "#071E36",
+  selectionBackground: "rgba(8, 72, 136, 0.18)",
+};
+
 const palettes: Record<ColorThemeKey, ITheme> = {
   "openhands-deepsea": dark,
   "openhands-neutral": dark,
@@ -88,6 +110,7 @@ const palettes: Record<ColorThemeKey, ITheme> = {
   "light-plus": light,
   "solarized-light": solarized,
   paper,
+  cobalt,
 };
 
 export function getTerminalTheme(
