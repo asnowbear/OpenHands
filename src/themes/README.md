@@ -24,6 +24,16 @@ uses `font-display: swap`. See [font provenance and licensing](./color-theme/def
 Both app and library builds include the full SIL OFL 1.1 license as
 `assets/newsreader-OFL.txt`.
 
+## Fern
+
+Fern (`fern`) is an optional light palette: pale fern surfaces and one forest
+ink. Primary actions and the focus ring are solid forest green with pale leaf
+text. Status colors stay dark enough to read as text (forest, ochre, and
+brick). Code, diffs, and terminal output use the same inks. Select it in
+Settings → Application → Color Theme. It uses the existing `setColorTheme`.
+Fern stays light regardless of the operating system's appearance.
+OpenHands-Neutral remains the default.
+
 ## Adding a palette
 
 1. Add a definition under `color-theme/definitions/`, including its appearance,
