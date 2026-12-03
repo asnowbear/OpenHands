@@ -81,6 +81,28 @@ const paper: ITheme = {
   selectionBackground: "rgba(154, 38, 22, 0.18)",
 };
 
+// ANSI inks stay legible on the pink page. Red and magenta are the rose spot;
+// green, yellow, blue, and cyan keep their hues so terminal status still reads.
+const blush: ITheme = {
+  black: "#351026",
+  red: "#9b1460",
+  green: "#45572f",
+  yellow: "#724d16",
+  blue: "#335069",
+  magenta: "#900f51",
+  cyan: "#315855",
+  white: "#94325c",
+  brightBlack: "#94325c",
+  brightRed: "#860e52",
+  brightGreen: "#364622",
+  brightYellow: "#5f3d06",
+  brightBlue: "#234058",
+  brightMagenta: "#701247",
+  brightCyan: "#204745",
+  brightWhite: "#351026",
+  selectionBackground: "rgba(155, 20, 96, 0.18)",
+};
+
 const palettes: Record<ColorThemeKey, ITheme> = {
   "openhands-deepsea": dark,
   "openhands-neutral": dark,
@@ -88,6 +110,7 @@ const palettes: Record<ColorThemeKey, ITheme> = {
   "light-plus": light,
   "solarized-light": solarized,
   paper,
+  blush,
 };
 
 export function getTerminalTheme(

@@ -54,17 +54,20 @@ describe("terminal themes", () => {
     expect(terminalOptions).toEqual(original);
   });
 
-  it("keeps every Paper ANSI color readable against its terminal surface", () => {
-    const theme = getTerminalTheme("paper", "#29241f");
-    for (const role of ["--oh-color-base", "--oh-surface"] as const) {
-      const surface = luminance(COLOR_THEMES.paper.tokens![role]!);
-      for (const slot of ansiSlots) {
-        const ink = luminance(theme[slot]!);
-        expect(
-          (Math.max(ink, surface) + 0.05) / (Math.min(ink, surface) + 0.05),
-          `${slot} on ${role}`,
-        ).toBeGreaterThanOrEqual(4.5);
+  it.each(["paper", "blush"] as const)(
+    "keeps every %s ANSI color readable against its terminal surface",
+    (key) => {
+      const theme = getTerminalTheme(key, "#29241f");
+      for (const role of ["--oh-color-base", "--oh-surface"] as const) {
+        const surface = luminance(COLOR_THEMES[key].tokens![role]!);
+        for (const slot of ansiSlots) {
+          const ink = luminance(theme[slot]!);
+          expect(
+            (Math.max(ink, surface) + 0.05) / (Math.min(ink, surface) + 0.05),
+            `${slot} on ${role}`,
+          ).toBeGreaterThanOrEqual(4.5);
+        }
       }
-    }
-  });
+    },
+  );
 });

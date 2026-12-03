@@ -49,6 +49,50 @@ const paper: typeof vs = {
   italic: { fontStyle: "italic" },
 };
 
+// Blush sets code on the pink page: reserved words in bold rose ink, literals
+// in olive and ochre, the magenta-pink spot for numbers, comments faded.
+const blush: typeof vs = {
+  'code[class*="language-"]': {
+    ...vs['code[class*="language-"]'],
+    color: "#351026",
+  },
+  'pre[class*="language-"]': {
+    ...vs['pre[class*="language-"]'],
+    color: "#351026",
+    backgroundColor: "#feecf6",
+    border: "1px solid #e4afc7",
+  },
+  comment: { color: "#94325c", fontStyle: "italic" },
+  prolog: { color: "#94325c" },
+  doctype: { color: "#94325c" },
+  cdata: { color: "#94325c" },
+  punctuation: { color: "#501a34" },
+  operator: { color: "#501a34" },
+  keyword: { color: "#351026", fontWeight: "bold" },
+  atrule: { color: "#351026", fontWeight: "bold" },
+  tag: { color: "#351026", fontWeight: "bold" },
+  deleted: { color: "#960f5a" },
+  string: { color: "#45572f" },
+  char: { color: "#45572f" },
+  inserted: { color: "#45572f" },
+  "attr-value": { color: "#45572f" },
+  number: { color: "#9b1460" },
+  boolean: { color: "#9b1460" },
+  constant: { color: "#9b1460" },
+  symbol: { color: "#9b1460" },
+  function: { color: "#900f51" },
+  "class-name": { color: "#900f51" },
+  builtin: { color: "#900f51" },
+  selector: { color: "#742c58" },
+  property: { color: "#742c58" },
+  "attr-name": { color: "#742c58" },
+  url: { color: "#9b1460" },
+  regex: { color: "#724d16" },
+  important: { color: "#724d16", fontWeight: "bold" },
+  bold: { fontWeight: "bold" },
+  italic: { fontStyle: "italic" },
+};
+
 // Exhaustive: adding a Canvas theme requires an explicit syntax palette.
 const SYNTAX_THEMES: Record<ColorThemeKey, typeof vs> = {
   "openhands-deepsea": vscDarkPlus,
@@ -57,6 +101,7 @@ const SYNTAX_THEMES: Record<ColorThemeKey, typeof vs> = {
   "light-plus": vs,
   "solarized-light": solarizedlight,
   paper,
+  blush,
 };
 
 export function getSyntaxHighlighterTheme(theme: ColorThemeKey) {

@@ -75,13 +75,15 @@ describe("FileDiffViewer", () => {
     defineTheme.mockClear();
   });
 
-  it("switches diff and single-file editors to Paper and back to dark", async () => {
+  it.each(["paper", "blush"] as const)(
+    "switches diff and single-file editors to %s and back to dark",
+    async (key) => {
     const user = userEvent.setup();
     render(<FileDiffViewer path="src/index.ts" type="M" />);
     await expand(user);
     const originalTheme = screen.getByTestId("file-diff-viewer").dataset.theme;
 
-    act(() => applyColorTheme("paper"));
+    act(() => applyColorTheme(key));
     const paperTheme = screen.getByTestId("file-diff-viewer").dataset.theme;
     expect(paperTheme).not.toBe(originalTheme);
     const definition = defineTheme.mock.calls.find(

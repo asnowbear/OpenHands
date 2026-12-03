@@ -25,6 +25,7 @@ describe("color themes", () => {
         { key: "light-plus", label: "Light+" },
         { key: "solarized-light", label: "Solarized Light" },
         { key: "paper", label: "Paper" },
+        { key: "blush", label: "Blush" },
       ]),
     );
   });
@@ -69,7 +70,7 @@ describe("color themes", () => {
     ).not.toContain("--oh-background: #FFFFFF");
   });
 
-  it.each(["solarized-light", "paper"] as const)(
+  it.each(["solarized-light", "paper", "blush"] as const)(
     "persists %s and notifies only after CSS is applied",
     (key) => {
       const listener = vi.fn(() => {
@@ -89,6 +90,7 @@ describe("color themes", () => {
     "light-plus",
     "solarized-light",
     "paper",
+    "blush",
     "openhands-neutral",
   ] as const)("bootstraps %s before React mounts", (key) => {
     // Reproduce the prerendered dark wrapper while app initialization waits.

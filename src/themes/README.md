@@ -24,6 +24,17 @@ uses `font-display: swap`. See [font provenance and licensing](./color-theme/def
 Both app and library builds include the full SIL OFL 1.1 license as
 `assets/newsreader-OFL.txt`.
 
+## Blush
+
+Blush (`blush`) is an optional light palette: a saturated pink page, rose ink,
+and one magenta-pink spot for links, focus, and danger. Every neutral is a
+screen of that ink; primary actions print in reverse (blush on solid ink).
+Success stays olive and warning stays ochre, so status color is not another
+pink. Code, diffs, and terminal output use the same inks. Select it in
+Settings → Application → Color Theme. It uses the existing `setColorTheme`.
+OpenHands-Neutral remains the default. Blush stays light regardless of the
+operating system's appearance.
+
 ## Adding a palette
 
 1. Add a definition under `color-theme/definitions/`, including its appearance,
