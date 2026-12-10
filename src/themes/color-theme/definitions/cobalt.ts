@@ -1,11 +1,13 @@
 import type { AgentServerUICssVariableName } from "#/styles/agent-server-ui-style-scope";
 import type { ColorThemeDefinition } from "../types";
 
-// Cobalt is a daylight harbor: a blue page, navy ink, and one saturated
-// cobalt for actions, links, and focus. Every neutral is a tint of that
-// blue, so the chrome reads as blue rather than grey with a blue accent.
-// Status inks stay dark enough to read as text on those blue surfaces.
-// The palette stays light regardless of the operating system's appearance.
+// Cobalt is a daylight harbor: a blue page, blue panels, navy ink, and one
+// saturated cobalt for actions, links, and focus. White sheets sit on that
+// blue — raised surfaces, inputs, overlays, the workspace, and code listings.
+// Hover, selection, and the current editor line are white highlights. Labels
+// on the cobalt and status fills are white. Body ink stays navy so it remains
+// readable on both the blue and the white. The palette stays light regardless
+// of the operating system's appearance.
 
 const COBALT_SCALE = {
   "--cool-grey-50": "#071E36",
@@ -17,16 +19,16 @@ const COBALT_SCALE = {
   "--cool-grey-600": "#3E6488",
   "--cool-grey-700": "#A8CAE8",
   "--cool-grey-800": "#C6DEF4",
-  "--cool-grey-900": "#D2E6F7",
+  "--cool-grey-900": "#FFFFFF",
   "--cool-grey-925": "#D9EBF9",
   "--cool-grey-950": "#E7F3FC",
-  "--cool-grey-975": "#EAF5FD",
+  "--cool-grey-975": "#FFFFFF",
 };
 
 const COBALT_HEROUI = {
   "--heroui-background": "205.71 77.78% 94.71%",
   "--heroui-background-foreground": "210.64 77.05% 11.96%",
-  "--heroui-foreground-50": "205.71 77.78% 98.24%",
+  "--heroui-foreground-50": "0 0% 100%",
   "--heroui-foreground-100": "205.71 77.78% 94.71%",
   "--heroui-foreground-200": "206.25 72.73% 91.37%",
   "--heroui-foreground-300": "207.57 69.81% 89.61%",
@@ -37,7 +39,7 @@ const COBALT_HEROUI = {
   "--heroui-foreground-800": "209.19 67.27% 21.57%",
   "--heroui-foreground-900": "210.64 77.05% 11.96%",
   "--heroui-foreground": "210.64 77.05% 11.96%",
-  "--heroui-content1": "205.71 77.78% 98.24%",
+  "--heroui-content1": "0 0% 100%",
   "--heroui-content1-foreground": "210.64 77.05% 11.96%",
   "--heroui-content2": "205.71 77.78% 94.71%",
   "--heroui-content2-foreground": "210.64 77.05% 11.96%",
@@ -45,7 +47,7 @@ const COBALT_HEROUI = {
   "--heroui-content3-foreground": "210.64 77.05% 11.96%",
   "--heroui-content4": "207.57 69.81% 89.61%",
   "--heroui-content4-foreground": "210.64 77.05% 11.96%",
-  "--heroui-default-50": "205.71 77.78% 98.24%",
+  "--heroui-default-50": "0 0% 100%",
   "--heroui-default-100": "205.71 77.78% 94.71%",
   "--heroui-default-200": "206.25 72.73% 91.37%",
   "--heroui-default-300": "207.57 69.81% 89.61%",
@@ -58,14 +60,14 @@ const COBALT_HEROUI = {
   "--heroui-default-foreground": "210.64 77.05% 11.96%",
   "--heroui-default": "207.57 69.81% 89.61%",
   "--heroui-primary": "210.00 88.89% 28.24%",
-  "--heroui-primary-foreground": "205.71 77.78% 98.24%",
+  "--heroui-primary-foreground": "0 0% 100%",
   "--heroui-focus": "211.46 91.15% 22.16%",
   "--heroui-success": "147.89 83.53% 16.67%",
-  "--heroui-success-foreground": "205.71 77.78% 98.24%",
+  "--heroui-success-foreground": "0 0% 100%",
   "--heroui-warning": "40.00 100.00% 17.65%",
-  "--heroui-warning-foreground": "205.71 77.78% 98.24%",
+  "--heroui-warning-foreground": "0 0% 100%",
   "--heroui-danger": "3.00 81.08% 29.02%",
-  "--heroui-danger-foreground": "205.71 77.78% 98.24%",
+  "--heroui-danger-foreground": "0 0% 100%",
   "--heroui-divider": "208.24 65.38% 89.80%",
 };
 
@@ -94,12 +96,12 @@ const COBALT_TOKENS: Partial<Record<AgentServerUICssVariableName, string>> = {
   "--oh-background": "#E7F3FC",
   "--oh-foreground": "#071E36",
   "--oh-contrast": "#071E36",
-  "--oh-contrast-foreground": "#F7FBFE",
+  "--oh-contrast-foreground": "#FFFFFF",
   "--oh-surface": "#D2E6F7",
   "--oh-surface-foreground": "#071E36",
-  "--oh-surface-raised": "#F7FBFE",
+  "--oh-surface-raised": "#FFFFFF",
   "--oh-surface-deep": "#B9D4EE",
-  "--oh-overlay": "#F8FCFF",
+  "--oh-overlay": "#FFFFFF",
   "--oh-overlay-foreground": "#071E36",
   "--oh-modal-title-foreground": "#071E36",
   "--oh-modal-description-foreground": "#163E64",
@@ -108,10 +110,10 @@ const COBALT_TOKENS: Partial<Record<AgentServerUICssVariableName, string>> = {
   "--oh-text-tertiary": "#143C62",
   "--oh-text-dim": "#184468",
   "--oh-text-subtle": "#1A4870",
-  "--oh-interactive-hover": "#A8CAE8",
-  "--oh-interactive-hover-low": "#B7D3EE",
-  "--oh-interactive-active": "#B0CEE8",
-  "--oh-interactive-selected": "#C0D8F2",
+  "--oh-interactive-hover": "#FFFFFF",
+  "--oh-interactive-hover-low": "#FFFFFF",
+  "--oh-interactive-active": "#FFFFFF",
+  "--oh-interactive-selected": "#FFFFFF",
   "--oh-context-window-foreground": "#071E36",
   "--oh-context-window-track-weight": "52%",
   "--oh-scrollbar": "rgba(7, 30, 54, 0.28)",
@@ -119,13 +121,13 @@ const COBALT_TOKENS: Partial<Record<AgentServerUICssVariableName, string>> = {
   "--oh-default": "#C6DEF4",
   "--oh-default-foreground": "#071E36",
   "--oh-accent": "#084888",
-  "--oh-accent-foreground": "#F7FBFE",
+  "--oh-accent-foreground": "#FFFFFF",
   "--oh-success": "#074E28",
-  "--oh-success-foreground": "#F7FBFE",
+  "--oh-success-foreground": "#FFFFFF",
   "--oh-warning": "#5A3C00",
-  "--oh-warning-foreground": "#F7FBFE",
+  "--oh-warning-foreground": "#FFFFFF",
   "--oh-danger": "#86140E",
-  "--oh-danger-foreground": "#F7FBFE",
+  "--oh-danger-foreground": "#FFFFFF",
   "--oh-segment": "#D9EBF9",
   "--oh-segment-foreground": "#071E36",
   "--oh-border": "#6E98BE",
@@ -154,12 +156,12 @@ const COBALT_TOKENS: Partial<Record<AgentServerUICssVariableName, string>> = {
   "--oh-info-soft-foreground": "var(--oh-info)",
   "--oh-bg-dark": "#E7F3FC",
   "--oh-bg-light": "#D9EBF9",
-  "--oh-bg-input": "#F7FBFE",
-  "--oh-bg-workspace": "#EAF5FD",
+  "--oh-bg-input": "#FFFFFF",
+  "--oh-bg-workspace": "#FFFFFF",
   "--oh-text-editor-base": "#3E6488",
   "--oh-text-editor-active": "#071E36",
   "--oh-bg-editor-sidebar": "#D9EBF9",
-  "--oh-bg-editor-active": "#C6DEF4",
+  "--oh-bg-editor-active": "#FFFFFF",
   "--oh-border-editor-sidebar": "#6E98BE",
   "--oh-bg-neutral-muted": "rgba(7, 30, 54, 0.08)",
 };

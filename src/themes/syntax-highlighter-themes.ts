@@ -49,8 +49,8 @@ const paper: typeof vs = {
   italic: { fontStyle: "italic" },
 };
 
-// Cobalt sets code on a pale blue listing: keywords in cobalt, strings in
-// the status green, literals in the status red, comments in faded navy.
+// Cobalt sets code on a white listing: keywords in cobalt, strings in the
+// status green, literals in the status red, comments in faded navy.
 const cobalt: typeof vs = {
   'code[class*="language-"]': {
     ...vs['code[class*="language-"]'],
@@ -59,7 +59,7 @@ const cobalt: typeof vs = {
   'pre[class*="language-"]': {
     ...vs['pre[class*="language-"]'],
     color: "#071E36",
-    backgroundColor: "#F4F9FD",
+    backgroundColor: "#FFFFFF",
     border: "1px solid #6E98BE",
   },
   comment: { color: "#345E80", fontStyle: "italic" },

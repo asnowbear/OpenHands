@@ -54,6 +54,37 @@ const CONTROL_PAGE_SURFACES = [
   "--oh-interactive-selected",
 ];
 
+const COBALT_WHITE: [number, number, number] = [255, 255, 255];
+
+describe("cobalt white elements", () => {
+  it.each([
+    "--oh-surface-raised",
+    "--oh-overlay",
+    "--oh-bg-input",
+    "--oh-bg-workspace",
+    "--oh-interactive-hover",
+    "--oh-interactive-hover-low",
+    "--oh-interactive-selected",
+    "--oh-interactive-active",
+    "--oh-contrast-foreground",
+    "--oh-accent-foreground",
+    "--oh-success-foreground",
+    "--oh-warning-foreground",
+    "--oh-danger-foreground",
+  ] as const)("%s is white", (token) => {
+    expect(surfaceColor("cobalt", token)).toEqual(COBALT_WHITE);
+  });
+
+  it.each(["--oh-color-base", "--oh-surface", "--oh-color-tertiary"] as const)(
+    "keeps a white highlight visible on %s",
+    (panel) => {
+      expect(
+        contrast(COBALT_WHITE, surfaceColor("cobalt", panel)),
+      ).toBeGreaterThanOrEqual(1.12);
+    },
+  );
+});
+
 describe.each(["light-plus", "solarized-light", "paper", "cobalt"] as const)(
   "%s text contrast contract",
   (theme) => {

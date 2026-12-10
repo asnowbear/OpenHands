@@ -81,8 +81,8 @@ const paper: ITheme = {
   selectionBackground: "rgba(154, 38, 22, 0.18)",
 };
 
-// ANSI inks stay legible on the blue page. "white" is faded navy, and the
-// bright row prints one shade heavier.
+// ANSI inks stay legible on the blue page. The "white" slot is faded navy,
+// because it is drawn as text. The selection highlight is white.
 const cobalt: ITheme = {
   black: "#071E36",
   red: "#86140E",
@@ -100,7 +100,7 @@ const cobalt: ITheme = {
   brightMagenta: "#2E1E68",
   brightCyan: "#0A4060",
   brightWhite: "#071E36",
-  selectionBackground: "rgba(8, 72, 136, 0.18)",
+  selectionBackground: "rgba(255, 255, 255, 0.72)",
 };
 
 const palettes: Record<ColorThemeKey, ITheme> = {
