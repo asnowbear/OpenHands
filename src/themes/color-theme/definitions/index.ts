@@ -6,6 +6,7 @@ import { lightPlus } from "./light-plus";
 import { solarizedLight } from "./solarized-light";
 import { paper } from "./paper";
 import { cobalt } from "./cobalt";
+import { fern } from "./fern";
 
 /**
  * The theme registry.
@@ -21,6 +22,7 @@ export const COLOR_THEMES: Record<ColorThemeKey, ColorThemeDefinition> = {
   "solarized-light": solarizedLight,
   paper,
   cobalt,
+  fern,
 };
 
 export const DEFAULT_COLOR_THEME: ColorThemeKey = "openhands-neutral";

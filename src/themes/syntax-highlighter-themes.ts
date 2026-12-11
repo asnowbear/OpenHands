@@ -93,6 +93,50 @@ const cobalt: typeof vs = {
   italic: { fontStyle: "italic" },
 };
 
+// Fern sets code on a pale frond: reserved words in forest ink, strings in
+// the status green, numbers and links in the spot red, comments faded italic.
+const fern: typeof vs = {
+  'code[class*="language-"]': {
+    ...vs['code[class*="language-"]'],
+    color: "#0f2a1e",
+  },
+  'pre[class*="language-"]': {
+    ...vs['pre[class*="language-"]'],
+    color: "#0f2a1e",
+    backgroundColor: "#e4f6e7",
+    border: "1px solid #cce0d2",
+  },
+  comment: { color: "#3b5448", fontStyle: "italic" },
+  prolog: { color: "#3b5448" },
+  doctype: { color: "#3b5448" },
+  cdata: { color: "#3b5448" },
+  punctuation: { color: "#173627" },
+  operator: { color: "#173627" },
+  keyword: { color: "#0f2a1e", fontWeight: "bold" },
+  atrule: { color: "#0f2a1e", fontWeight: "bold" },
+  tag: { color: "#0f2a1e", fontWeight: "bold" },
+  deleted: { color: "#851b14" },
+  string: { color: "#0f4d2c" },
+  char: { color: "#0f4d2c" },
+  inserted: { color: "#0f4d2c" },
+  "attr-value": { color: "#0f4d2c" },
+  number: { color: "#9c1c14" },
+  boolean: { color: "#9c1c14" },
+  constant: { color: "#9c1c14" },
+  symbol: { color: "#9c1c14" },
+  function: { color: "#125451" },
+  "class-name": { color: "#125451" },
+  builtin: { color: "#125451" },
+  selector: { color: "#134940" },
+  property: { color: "#134940" },
+  "attr-name": { color: "#134940" },
+  url: { color: "#9c1c14" },
+  regex: { color: "#62400f" },
+  important: { color: "#62400f", fontWeight: "bold" },
+  bold: { fontWeight: "bold" },
+  italic: { fontStyle: "italic" },
+};
+
 // Exhaustive: adding a Canvas theme requires an explicit syntax palette.
 const SYNTAX_THEMES: Record<ColorThemeKey, typeof vs> = {
   "openhands-deepsea": vscDarkPlus,
@@ -102,6 +146,7 @@ const SYNTAX_THEMES: Record<ColorThemeKey, typeof vs> = {
   "solarized-light": solarizedlight,
   paper,
   cobalt,
+  fern,
 };
 
 export function getSyntaxHighlighterTheme(theme: ColorThemeKey) {

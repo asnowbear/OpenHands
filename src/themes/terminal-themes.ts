@@ -103,6 +103,28 @@ const cobalt: ITheme = {
   selectionBackground: "rgba(255, 255, 255, 0.72)",
 };
 
+// Every ANSI slot is an ink that stays legible on a fern surface. "White" is
+// the faded ink, and bright variants print one shade heavier.
+const fern: ITheme = {
+  black: "#0f2a1e",
+  red: "#851b14",
+  green: "#0f4d2c",
+  yellow: "#653e0b",
+  blue: "#125451",
+  magenta: "#4c295b",
+  cyan: "#134940",
+  white: "#3b5448",
+  brightBlack: "#3c5347",
+  brightRed: "#6e120d",
+  brightGreen: "#0c3e24",
+  brightYellow: "#4e3008",
+  brightBlue: "#0e403e",
+  brightMagenta: "#3d2149",
+  brightCyan: "#0e3832",
+  brightWhite: "#0f2a1e",
+  selectionBackground: "rgba(156, 28, 20, 0.18)",
+};
+
 const palettes: Record<ColorThemeKey, ITheme> = {
   "openhands-deepsea": dark,
   "openhands-neutral": dark,
@@ -111,6 +133,7 @@ const palettes: Record<ColorThemeKey, ITheme> = {
   "solarized-light": solarized,
   paper,
   cobalt,
+  fern,
 };
 
 export function getTerminalTheme(

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fern — green theme with a spot red</title>
+<style>
+  :root{
+    --fg:#1a1a1a; --muted:#5a5a5a; --subtle:#8a8a82;
+    --bg:#fdfdfb; --card:#ffffff; --elevated:#f7f6f1;
+    --accent:#2b4eaa; --accent-soft:#e6ecfa;
+    --rule:#e2e2dc; --rule-strong:#bdbcb4;
+    --code-bg:#f3f1ec; --warn:#b25b0e; --ok:#2f7a3a; --crit:#a02020;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+    --fern:#0f572e; --leaf:#ddf3e1; --spot:#9c1c14;
+  }
+  *{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans)}
+  body{line-height:1.6;font-size:16px}
+  .wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1180px;margin:0 auto;padding:32px 28px 96px}
+  nav.toc{position:sticky;top:24px;align-self:start;font-size:13px}
+  nav.toc h2{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  nav.toc ol{list-style:none;padding:0;margin:0;counter-reset:toc}
+  nav.toc li{counter-increment:toc;margin:4px 0}
+  nav.toc li::before{content:counter(toc) ". ";color:var(--muted)}
+  nav.toc a{color:var(--fg);text-decoration:none} nav.toc a:hover{color:var(--accent)}
+  header.title{border-bottom:1px solid var(--rule);padding-bottom:22px;margin-bottom:28px}
+  header.title .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  header.title h1{font-size:34px;margin:6px 0 4px;letter-spacing:-.01em}
+  header.title .sub{color:var(--muted);max-width:740px}
+  h2{font-size:22px;margin:44px 0 10px} h2 .num{color:var(--muted);font-weight:500;margin-right:8px}
+  h3{font-size:16px;margin:22px 0 8px}
+  code{font-family:var(--mono);font-size:.88em;background:var(--code-bg);padding:1px 5px;border-radius:3px}
+  pre{font-family:var(--mono);font-size:13px;background:var(--code-bg);padding:14px 16px;border-radius:6px;overflow-x:auto;border:1px solid var(--rule)}
+  pre code{background:transparent;padding:0}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font-weight:600;background:var(--code-bg)}
+  .callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;font-size:14.5px}
+  .fig{margin:18px 0 22px}
+  .fig svg{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:6px}
+  .fig figcaption{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
+  a.src{font-family:var(--mono);font-size:12px;color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+  .swatch{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:4px;border:1px solid rgba(0,0,0,.15)}
+  @media(max-width:760px){.wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="toc"><h2>Contents</h2><ol>
+    <li><a href="#change">What changed</a></li>
+    <li><a href="#api">Registry</a></li>
+    <li><a href="#accents">Spot red</a></li>
+    <li><a href="#files">Files</a></li>
+    <li><a href="#contrast">Contrast</a></li>
+  </ol></nav>
+  <main>
+    <header class="title">
+      <div class="eyebrow">Color theme</div>
+      <h1>Fern, with a little red</h1>
+      <p class="sub">Fern (<code>fern</code>, label Fern) is a new light palette in Settings → Application → Color Theme. The page stays pale green and primary actions stay forest green. One spot red marks links, the focus ring, and literal highlights.</p>
+    </header>
+
+    <section id="change">
+      <h2><span class="num">1</span>What changed</h2>
+      <p class="callout">★ Additive. <code>ColorThemeKey</code> gains <code>"fern"</code>. OpenHands-Neutral stays the default. No Agent Server change, no new translation key. The picker reads <code>theme.label</code> from the registry.</p>
+      <p>Main has no green theme. The closed pull request had Fern with green links and a green focus ring. This branch brings that palette back onto current main (Cobalt stays) and moves only the notice colors to red.</p>
+      <figure class="fig">
+        <svg viewBox="0 0 760 280" role="img" aria-label="Before, main has no Fern. After, Fern is registered with green primary and red links and focus.">
+          <text x="20" y="28" font-family="ui-sans-serif,sans-serif" font-size="13" fill="#5a5a5a">Before · main 12684a4</text>
+          <text x="400" y="28" font-family="ui-sans-serif,sans-serif" font-size="13" fill="#5a5a5a">After · fern definition</text>
+          <rect x="20" y="48" width="320" height="200" rx="8" fill="#1c1c1c"/>
+          <text x="36" y="78" font-family="ui-monospace,monospace" font-size="13" fill="#d0d0d0">COLOR_THEMES</text>
+          <text x="36" y="106" font-family="ui-monospace,monospace" font-size="13" fill="#9a9a9a">paper, cobalt</text>
+          <text x="36" y="140" font-family="ui-monospace,monospace" font-size="13" fill="#6a6a6a">no fern key</text>
+          <rect x="400" y="48" width="340" height="200" rx="8" fill="#ddf3e1" stroke="#0f572e"/>
+          <text x="416" y="78" font-family="ui-monospace,monospace" font-size="13" fill="#0f2a1e">COLOR_THEMES.fern</text>
+          <rect x="416" y="96" width="150" height="28" rx="4" fill="#0f572e"/>
+          <text x="428" y="115" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#f3fcf4">primary #0f572e</text>
+          <rect x="416" y="136" width="150" height="28" rx="4" fill="#9c1c14"/>
+          <text x="428" y="155" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#f3fcf4">link #9c1c14</text>
+          <rect x="416" y="176" width="150" height="28" rx="4" fill="#ddf3e1" stroke="#9c1c14" stroke-width="3"/>
+          <text x="428" y="195" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#0f2a1e">focus #9c1c14</text>
+          <path d="M348 148 H392" stroke="#b25b0e" stroke-width="2" marker-end="url(#arrow)"/>
+          <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#b25b0e"/></marker></defs>
+        </svg>
+        <figcaption>The registry grows by one light theme. Green owns the page and the primary action. Red owns links and focus.</figcaption>
+      </figure>
+      <p>
+        <a class="src" href="https://github.com/asnowbear/OpenHands/blob/12684a4a4041aa1cc2c8b4f5b4a15746006d5f0c/src/themes/color-theme/definitions/index.ts#L16">index.ts:16 on main</a>
+        →
+        <a class="src" href="https://github.com/asnowbear/OpenHands/blob/23c9f1ba860911a9e1754c3043b77f51b0aaee82/src/themes/color-theme/definitions/index.ts#L25">index.ts:25 fern</a>
+      </p>
+    </section>
+
+    <section id="api">
+      <h2><span class="num">2</span>Registry</h2>
+      <p>The settings menu is generated from <code>COLOR_THEMES</code>. Selecting Fern calls the existing <code>setColorTheme("fern")</code>, which persists <code>openhands-color-theme</code> and sets <code>data-color-theme="fern"</code> and <code>data-color-scheme="light"</code>.</p>
+      <pre><code>export type ColorThemeKey =
+  | "paper"
+  | "cobalt"
+  | "fern";</code></pre>
+      <p><a class="src" href="https://github.com/asnowbear/OpenHands/blob/23c9f1ba860911a9e1754c3043b77f51b0aaee82/src/themes/color-theme/types.ts#L10">types.ts:10</a></p>
+    </section>
+
+    <section id="accents">
+      <h2><span class="num">3</span>Spot red</h2>
+      <p>The first Fern commit on this branch used forest green for links (<code>#09533d</code>) and focus (<code>#106035</code>). The follow-up keeps those roles and changes only the ink.</p>
+      <table>
+        <thead><tr><th>Role</th><th>Was</th><th>Now</th></tr></thead>
+        <tbody>
+          <tr><td><code>--oh-color-primary</code>, <code>--oh-accent</code></td><td><span class="swatch" style="background:#0f572e"></span>forest</td><td>unchanged forest</td></tr>
+          <tr><td><code>--oh-link</code>, <code>--oh-focus</code>, <code>--heroui-focus</code></td><td>forest</td><td><span class="swatch" style="background:#9c1c14"></span><code>#9c1c14</code></td></tr>
+          <tr><td>Prism number, boolean, constant, symbol, url</td><td>ochre / forest</td><td>same spot red</td></tr>
+          <tr><td>Monaco number and selection</td><td>ochre / green tint</td><td>spot red</td></tr>
+          <tr><td>xterm selection</td><td>green tint</td><td><code>rgba(156, 28, 20, 0.18)</code></td></tr>
+          <tr><td><code>--oh-danger</code>, status error</td><td>brick <code>#851b14</code></td><td>unchanged brick</td></tr>
+        </tbody>
+      </table>
+      <p>
+        <a class="src" href="https://github.com/asnowbear/OpenHands/blob/96e23c0ad812ac807bc5c9cee54f611fe68c9b82/src/themes/color-theme/definitions/fern.ts#L131">fern.ts:131 before</a>
+        →
+        <a class="src" href="https://github.com/asnowbear/OpenHands/blob/23c9f1ba860911a9e1754c3043b77f51b0aaee82/src/themes/color-theme/definitions/fern.ts#L133">fern.ts:133 focus</a>
+        ·
+        <a class="src" href="https://github.com/asnowbear/OpenHands/blob/23c9f1ba860911a9e1754c3043b77f51b0aaee82/src/themes/color-theme/definitions/fern.ts#L136">fern.ts:136 link</a>
+        ·
+        <a class="src" href="https://github.com/asnowbear/OpenHands/blob/23c9f1ba860911a9e1754c3043b77f51b0aaee82/src/themes/syntax-highlighter-themes.ts#L123">syntax-highlighter-themes.ts:123</a>
+        ·
+        <a class="src" href="https://github.com/asnowbear/OpenHands/blob/23c9f1ba860911a9e1754c3043b77f51b0aaee82/src/components/features/diff-viewer/file-diff-viewer.tsx#L217">file-diff-viewer.tsx:217</a>
+        ·
+        <a class="src" href="https://github.com/asnowbear/OpenHands/blob/23c9f1ba860911a9e1754c3043b77f51b0aaee82/src/themes/terminal-themes.ts#L125">terminal-themes.ts:125</a>
+      </p>
+    </section>
+
+    <section id="files">
+      <h2><span class="num">4</span>Files</h2>
+      <table>
+        <thead><tr><th>File</th><th>Change</th></tr></thead>
+        <tbody>
+          <tr><td><code>definitions/fern.ts</code></td><td>New light definition. Surfaces and primary stay green. Link and focus are the spot red.</td></tr>
+          <tr><td><code>definitions/index.ts</code>, <code>types.ts</code></td><td>Register <code>fern</code> beside Cobalt.</td></tr>
+          <tr><td><code>syntax-highlighter-themes.ts</code></td><td>Forest keywords and green strings. Numbers and URLs in the spot red.</td></tr>
+          <tr><td><code>file-diff-viewer.tsx</code></td><td><code>openhands-diff-fern</code>. Number token and selection use the spot red.</td></tr>
+          <tr><td><code>terminal-themes.ts</code></td><td>Sixteen ANSI inks, selection tinted with the spot red.</td></tr>
+          <tr><td><code>theme-input.test.tsx</code></td><td>Fern is listed and selecting it persists <code>fern</code> and applies light appearance.</td></tr>
+          <tr><td><code>light-theme-contrast.test.ts</code></td><td>Primary hue stays green. Link and focus hue stay red, at least 4.5:1 and 3:1.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="contrast">
+      <h2><span class="num">5</span>Contrast</h2>
+      <p><code>#9c1c14</code> on the darkest Fern panel, <code>--oh-interactive-hover-low</code> (<code>#afd4bd</code>), is 5.01:1. On the page base <code>#ddf3e1</code> it is 6.94:1. Focus uses the same ink, so the 3:1 ring floor is covered by the text floor. Strings and keywords stay green, so a code listing does not turn red.</p>
+      <p>In the mock app, Settings → Application → Color Theme shows Fern. After selection, <code>data-color-theme</code> is <code>fern</code>, <code>data-color-scheme</code> is <code>light</code>, and the real “Manage LLM profiles” link paints <code>rgb(156, 28, 20)</code>. Primary stays <code>#0f572e</code>.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

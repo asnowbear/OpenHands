@@ -39,6 +39,7 @@ for (const theme of [
   "solarized-light",
   "paper",
   "cobalt",
+  "fern",
 ] as const) {
   test(`${theme} preserves shared control borders through focus and blur`, async ({
     page,
@@ -299,7 +300,11 @@ for (const theme of [
     }
     const draft = fixture.getByTestId("active-status-badge-draft");
     await expect(draft).toBeVisible();
-    if (["light-plus", "solarized-light", "paper", "cobalt"].includes(theme)) {
+    if (
+      ["light-plus", "solarized-light", "paper", "cobalt", "fern"].includes(
+        theme,
+      )
+    ) {
       expect(await renderedContrast(draft)).toBeGreaterThanOrEqual(4.5);
     }
     if (theme === "light-plus") {
@@ -308,7 +313,11 @@ for (const theme of [
         .getByText("TXT", { exact: true });
       expect(await renderedContrast(extension)).toBeGreaterThanOrEqual(4.5);
     }
-    if (["light-plus", "solarized-light", "paper", "cobalt"].includes(theme)) {
+    if (
+      ["light-plus", "solarized-light", "paper", "cobalt", "fern"].includes(
+        theme,
+      )
+    ) {
       const toggle = fixture.getByTestId("theme-selected-toggle");
       await toggle.hover();
       await expect(toggle).toHaveAttribute("data-showing-remove", "true");

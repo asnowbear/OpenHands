@@ -75,7 +75,7 @@ describe("FileDiffViewer", () => {
     defineTheme.mockClear();
   });
 
-  it.each(["paper", "cobalt"] as const)(
+  it.each(["paper", "cobalt", "fern"] as const)(
     "switches diff and single-file editors to %s and back to dark",
     async (key) => {
       const user = userEvent.setup();

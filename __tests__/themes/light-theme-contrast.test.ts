@@ -85,7 +85,67 @@ describe("cobalt white elements", () => {
   );
 });
 
-describe.each(["light-plus", "solarized-light", "paper", "cobalt"] as const)(
+/** Hue in degrees. Red sits near 0; fern green sits near 145. */
+function hue([red, green, blue]: [number, number, number]): number {
+  const [r, g, b] = [red, green, blue].map((channel) => channel / 255);
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  if (max === min) return 0;
+  const delta = max - min;
+  const sector =
+    max === r
+      ? ((g - b) / delta) % 6
+      : max === g
+        ? (b - r) / delta + 2
+        : (r - g) / delta + 4;
+  const degrees = sector * 60;
+  return degrees < 0 ? degrees + 360 : degrees;
+}
+
+describe("fern red accents", () => {
+  const FOCUS_SURFACES = [
+    "--oh-color-base",
+    "--oh-color-base-secondary",
+    "--oh-surface-raised",
+    "--oh-interactive-hover",
+  ] as const;
+
+  it("keeps primary actions green and paints links and focus red", () => {
+    const primary = hue(surfaceColor("fern", "--oh-color-primary"));
+    expect(primary).toBeGreaterThan(120);
+    expect(primary).toBeLessThan(170);
+
+    for (const role of ["--oh-link", "--oh-focus"] as const) {
+      const ink = surfaceColor("fern", role);
+      const accent = hue(ink);
+      expect(accent < 20 || accent > 340, role).toBe(true);
+      for (const surface of PANEL_SURFACES) {
+        expect
+          .soft(
+            contrast(ink, surfaceColor("fern", surface)),
+            `${role} on ${surface}`,
+          )
+          .toBeGreaterThanOrEqual(4.5);
+      }
+    }
+
+    const focus = surfaceColor("fern", "--oh-focus");
+    for (const surface of FOCUS_SURFACES) {
+      expect(
+        contrast(focus, surfaceColor("fern", surface)),
+        `focus on ${surface}`,
+      ).toBeGreaterThanOrEqual(3);
+    }
+  });
+});
+
+describe.each([
+  "light-plus",
+  "solarized-light",
+  "paper",
+  "cobalt",
+  "fern",
+] as const)(
   "%s text contrast contract",
   (theme) => {
     it.each(BODY_TEXT)("%s meets WCAG AA on every panel surface", (text) => {

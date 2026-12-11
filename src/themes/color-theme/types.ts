@@ -7,7 +7,8 @@ export type ColorThemeKey =
   | "light-plus"
   | "solarized-light"
   | "paper"
-  | "cobalt";
+  | "cobalt"
+  | "fern";
 
 export type ColorThemeAppearance = "dark" | "light";
 
