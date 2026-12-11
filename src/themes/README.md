@@ -24,6 +24,20 @@ uses `font-display: swap`. See [font provenance and licensing](./color-theme/def
 Both app and library builds include the full SIL OFL 1.1 license as
 `assets/newsreader-OFL.txt`.
 
+## Cobalt
+
+Cobalt (`cobalt`) is an optional light palette built from blue, not from a
+grey scale with a blue accent: a sky-blue page, blue panels, and navy ink.
+White sheets cover raised surfaces, inputs, overlays, the workspace, and code
+listings. Hover, selection, and the current editor line are white highlights.
+Labels on the cobalt and status fills are white, and body text stays navy so
+it remains readable on the blue panels and the white sheets. Status colors
+stay dark green, amber, and red so they remain readable as text. Code, diffs,
+and terminal output use the same inks, with a white code listing and a white
+terminal selection. Select it in Settings → Application → Color Theme. It uses
+the existing `setColorTheme` path. Cobalt stays light regardless of the
+operating system's appearance.
+
 ## Adding a palette
 
 1. Add a definition under `color-theme/definitions/`, including its appearance,
