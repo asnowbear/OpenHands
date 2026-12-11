@@ -93,8 +93,8 @@ const cobalt: typeof vs = {
   italic: { fontStyle: "italic" },
 };
 
-// Fern sets code on a pale frond: reserved words in forest ink, literals in
-// the status inks, comments faded italic.
+// Fern sets code on a pale frond: reserved words in forest ink, strings in
+// the status green, numbers and links in the spot red, comments faded italic.
 const fern: typeof vs = {
   'code[class*="language-"]': {
     ...vs['code[class*="language-"]'],
@@ -120,17 +120,17 @@ const fern: typeof vs = {
   char: { color: "#0f4d2c" },
   inserted: { color: "#0f4d2c" },
   "attr-value": { color: "#0f4d2c" },
-  number: { color: "#653e0b" },
-  boolean: { color: "#653e0b" },
-  constant: { color: "#653e0b" },
-  symbol: { color: "#653e0b" },
+  number: { color: "#9c1c14" },
+  boolean: { color: "#9c1c14" },
+  constant: { color: "#9c1c14" },
+  symbol: { color: "#9c1c14" },
   function: { color: "#125451" },
   "class-name": { color: "#125451" },
   builtin: { color: "#125451" },
   selector: { color: "#134940" },
   property: { color: "#134940" },
   "attr-name": { color: "#134940" },
-  url: { color: "#09533d" },
+  url: { color: "#9c1c14" },
   regex: { color: "#62400f" },
   important: { color: "#62400f", fontWeight: "bold" },
   bold: { fontWeight: "bold" },

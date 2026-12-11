@@ -2,8 +2,9 @@ import type { AgentServerUICssVariableName } from "#/styles/agent-server-ui-styl
 import type { ColorThemeDefinition } from "../types";
 
 // Fern is a daylight frond: pale green surfaces and one forest ink. Primary
-// actions and the focus ring are that ink in reverse (pale leaf on solid
-// green). Status ink stays dark enough to read as text.
+// actions are that ink in reverse (pale leaf on solid green). One spot red
+// marks links, the focus ring, and literal highlights. Status ink stays dark
+// enough to read as text.
 
 const FERN_SCALE = {
   "--cool-grey-50": "#0f2a1e",
@@ -57,7 +58,7 @@ const FERN_HEROUI = {
   "--heroui-default": "136.15 39.39% 87.06%",
   "--heroui-primary": "145.83 70.59% 20.00%",
   "--heroui-primary-foreground": "126.67 60.00% 97.06%",
-  "--heroui-focus": "147.75 71.43% 21.96%",
+  "--heroui-focus": "3.53 77.27% 34.51%",
   "--heroui-success": "148.06 67.39% 18.04%",
   "--heroui-success-foreground": "126.67 60.00% 97.06%",
   "--heroui-warning": "34.00 80.36% 21.96%",
@@ -128,10 +129,11 @@ const FERN_TOKENS: Partial<Record<AgentServerUICssVariableName, string>> = {
   "--oh-border-input": "#416251",
   "--oh-border-subtle": "#cce0d2",
   "--oh-separator": "rgba(15, 42, 30, 0.18)",
-  "--oh-focus": "#106035",
+  // The spot red marks what you can follow or must notice: links and focus.
+  "--oh-focus": "#9c1c14",
   "--oh-status-success": "#0f4d2c",
   "--oh-status-error": "#851b14",
-  "--oh-link": "#09533d",
+  "--oh-link": "#9c1c14",
   "--oh-info": "#125451",
   "--oh-divider": "color-mix(in srgb, var(--oh-contrast) 24%, transparent)",
   "--oh-success-soft":

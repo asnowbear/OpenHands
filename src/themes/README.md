@@ -41,12 +41,12 @@ operating system's appearance.
 ## Fern
 
 Fern (`fern`) is an optional light palette: pale fern surfaces and one forest
-ink. Primary actions and the focus ring are solid forest green with pale leaf
-text. Status colors stay dark enough to read as text (forest, ochre, and
-brick). Code, diffs, and terminal output use the same inks. Select it in
-Settings → Application → Color Theme. It uses the existing `setColorTheme`.
-Fern stays light regardless of the operating system's appearance.
-OpenHands-Neutral remains the default.
+ink. Primary actions stay solid forest green with pale leaf text. A single
+spot red marks links, the focus ring, and literal highlights in code, diffs,
+and the terminal selection. Status colors stay dark enough to read as text
+(forest, ochre, and brick). Select it in Settings → Application → Color
+Theme. It uses the existing `setColorTheme`. Fern stays light regardless of
+the operating system's appearance. OpenHands-Neutral remains the default.
 
 ## Adding a palette
 

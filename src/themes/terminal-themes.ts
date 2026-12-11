@@ -122,7 +122,7 @@ const fern: ITheme = {
   brightMagenta: "#3d2149",
   brightCyan: "#0e3832",
   brightWhite: "#0f2a1e",
-  selectionBackground: "rgba(16, 96, 53, 0.18)",
+  selectionBackground: "rgba(156, 28, 20, 0.18)",
 };
 
 const palettes: Record<ColorThemeKey, ITheme> = {
